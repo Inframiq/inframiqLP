@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Footer from "@/components/Footer";
+import SiteFooter from "@/components/footer/SiteFooter";
 import ProductCatalog from "@/components/products/ProductCatalog";
 
 const TITLE = "Products";
@@ -28,7 +28,7 @@ export default function ProductsPage() {
   return (
     <main className="min-h-screen bg-[var(--bg)]">
       <ProductCatalog />
-      <Footer />
+      <SiteFooter />
     </main>
   );
 }

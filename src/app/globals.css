@@ -1,13 +1,573 @@
 @import "tailwindcss";
+/* v9 */
 
-/* Design system v8 - "The Live Desk". The page is a light, physical
-   workspace: a near-white desk surface holding real, floating application
-   windows, diagrams and instruments. Depth and hierarchy come from soft
-   layered shadows and hairline borders, not from alternating dark/light
-   page backgrounds. Dark chrome is reserved for the one place it's earned -
-   the terminal in ClosingStatement - via `.terminal-chrome`, which carries
-   its own literal palette rather than reusing --bg. Every text/background
-   pairing is checked against WCAG AA (4.5:1). */
+/* ==========================================================================
+   Inframiq design system v9 - "Precision Editorial" (2026-12-07)
+   Spec: docs/superpowers/specs/2026-12-07-site-redesign-design.md
+   Cool paper, ink derived from the logo's navy, cobalt reserved for what is
+   interactive or live. One easing curve everywhere.
+   ========================================================================== */
+:root {
+  --paper: #f6f7f9;
+  --paper-2: #edeff3;
+  --white: #ffffff;
+  --ink: #0e1424;
+  --navy: #1c2a47; /* sampled from the iq mark */
+  --navy-deep: #0b1220;
+  --graphite: #4a5163;
+  --mute: #8a91a1;
+  --rule: rgba(14, 20, 36, 0.1);
+  --rule-strong: rgba(14, 20, 36, 0.18);
+  --rule-night: rgba(255, 255, 255, 0.1);
+  --cobalt: #3461f0;
+  --cobalt-soft: rgba(52, 97, 240, 0.1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-h: 64px;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-graphite: var(--graphite);
+  --color-mute: var(--mute);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-rule-night: var(--rule-night);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --font-sans: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-brand: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- Type scale ------------------------------------------------------- */
+.t-display-xl {
+  font-size: clamp(44px, 7.4vw, 124px);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  font-weight: 560;
+}
+.t-display-lg {
+  font-size: clamp(36px, 5vw, 80px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  font-weight: 560;
+}
+.t-display-md {
+  font-size: clamp(26px, 2.8vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 540;
+}
+.t-lede {
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+.t-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.4;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* ---- Grid -------------------------------------------------------------- */
+.frame {
+  --frame-pad: 20px;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--frame-pad);
+}
+@media (min-width: 768px) {
+  .frame { --frame-pad: 40px; }
+}
+@media (min-width: 1280px) {
+  .frame { --frame-pad: 64px; }
+}
+/* Bleeds a block from the frame to the viewport's right edge (the section
+   must clip overflow-x). From lg up. */
+@media (min-width: 1024px) {
+  .bleed-r-lg {
+    margin-right: calc(-1 * (var(--frame-pad) + max(0px, (100vw - 1440px) / 2)));
+  }
+}
+/* Faint 12-column guides, drawn as part of the composition. */
+.col-guides {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc((100% - 11 * 24px) / 12),
+    var(--rule) calc((100% - 11 * 24px) / 12),
+    var(--rule) calc((100% - 11 * 24px) / 12 + 1px),
+    transparent calc((100% - 11 * 24px) / 12 + 1px),
+    transparent calc((100% - 11 * 24px) / 12 + 24px)
+  );
+  opacity: 0.55;
+}
+
+/* ---- Reveal system ------------------------------------------------------
+   Pure CSS keyframes. Elements outside [data-reveal] animate at first paint
+   (hero). Inside [data-reveal], they wait until RevealObserver sets
+   data-inview - only when JS is running (html.js), so no-JS visitors see
+   everything. Reduced motion skips all of it. */
+.rw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.rw > span {
+  display: inline-block;
+  animation: rise 0.95s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 55ms + var(--d, 0ms));
+}
+.fade-up {
+  animation: fade-up 0.85s var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+.fade-in {
+  animation: fade-in 1s var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+.draw-x {
+  transform-origin: left center;
+  animation: draw-x 1.2s var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+html.js [data-reveal]:not([data-inview]) .rw > span,
+html.js [data-reveal]:not([data-inview]) .fade-up,
+html.js [data-reveal]:not([data-inview]) .fade-in,
+html.js [data-reveal]:not([data-inview]) .draw-x,
+html.js [data-reveal]:not([data-inview]).fade-up,
+html.js [data-reveal]:not([data-inview]).fade-in,
+html.js [data-reveal]:not([data-inview]).draw-x {
+  animation-play-state: paused;
+}
+.page-enter {
+  animation: page-enter 0.35s var(--ease) both;
+}
+@keyframes page-enter {
+  from { opacity: 0.001; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rise {
+  from { transform: translateY(108%); }
+  to { transform: none; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes draw-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.stroke-draw {
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 100;
+  animation: stroke-draw 1.8s var(--ease) forwards;
+  animation-delay: var(--d, 0ms);
+}
+html.js [data-reveal]:not([data-inview]) .stroke-draw,
+html.js [data-reveal]:not([data-inview]).stroke-draw {
+  animation-play-state: paused;
+}
+@keyframes stroke-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes live-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 97, 240, 0.35); }
+  50% { box-shadow: 0 0 0 5px rgba(52, 97, 240, 0); }
+}
+.live-pulse {
+  animation: live-pulse 2.4s ease-in-out infinite;
+}
+
+/* ---- Hero ---------------------------------------------------------------
+   The stage is a size container; one poster per reference frame is shown
+   by aspect ratio. Breaks mirror FRAME_BREAKS in lib/hero/streams.ts. */
+.hero-stage {
+  container: hero / size;
+}
+.poster {
+  display: none;
+}
+@container hero (min-aspect-ratio: 1767/1000) {
+  .poster-wide { display: block; }
+}
+@container hero (min-aspect-ratio: 1417/1000) and (max-aspect-ratio: 1766/1000) {
+  .poster-desktop { display: block; }
+}
+@container hero (max-aspect-ratio: 1416/1000) {
+  .poster-tall { display: block; }
+}
+.hero-gap-1 { margin-bottom: clamp(20px, 3.6svh, 36px); }
+.hero-gap-2 { margin-top: clamp(20px, 3.6svh, 36px); }
+.hero-gap-3 { margin-top: clamp(24px, 4.2svh, 44px); }
+/* Poster -> canvas handover. With JS, the poster's streams and mark wait for
+   the canvas (which draws the streams in and marks each part built); if it
+   never arrives they appear anyway after a short fallback delay. Without JS
+   and under reduced motion they show immediately. */
+.hero-streams,
+.mark-part {
+  transition: opacity 0.9s var(--ease);
+}
+html.js .hero-art .hero-streams {
+  opacity: 0;
+  animation: fade-in 1s var(--ease) 2s forwards;
+}
+html.js .hero-art .mark-part {
+  opacity: 0.07;
+  animation: mark-fill 0.9s var(--ease) 2.4s forwards;
+}
+@keyframes mark-fill {
+  from { opacity: 0.07; }
+  to { opacity: 1; }
+}
+html.js .hero-art[data-canvas] .hero-streams {
+  animation: none;
+  opacity: 0;
+}
+html.js .hero-art[data-built] .mark-part {
+  animation: none;
+}
+html.js .hero-art[data-built~="dot"] .mark-dot,
+html.js .hero-art[data-built~="stem"] .mark-stem,
+html.js .hero-art[data-built~="bowl"] .mark-bowl {
+  opacity: 1;
+}
+.hero-canvas {
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.hero-canvas[data-on] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .hero-art .hero-streams,
+  html.js .hero-art .mark-part {
+    opacity: 1;
+  }
+}
+/* ---- Statement: scroll-lit words ------------------------------------- */
+/* Underlines sit just under the baseline: Geist's content box runs ~0.2em
+   below it, so the texture is placed at 88% of the box, not its bottom. */
+.tex {
+  background-repeat: repeat-x;
+  background-position: 0 88%;
+  --tex: rgb(28 42 71 / 0.7);
+}
+.tex-products {
+  background-image: radial-gradient(circle, var(--tex) 1.2px, transparent 1.6px);
+  background-size: 7px 4px;
+}
+.tex-websites {
+  background-image: linear-gradient(var(--tex), var(--tex)), linear-gradient(var(--tex), var(--tex));
+  background-size: 100% 1px, 100% 1px;
+  background-position: 0 85%, 0 calc(85% + 4px);
+}
+.tex-operations {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6'%3E%3Cpath d='M0 3 Q4 0 8 3 T16 3' fill='none' stroke='%231c2a47' stroke-opacity='.75' stroke-width='1.3'/%3E%3C/svg%3E");
+  background-size: 16px 6px;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .stmt {
+      view-timeline-name: --stmt;
+    }
+    html.js .stmt-w {
+      animation: stmt-light linear both;
+      animation-timeline: --stmt;
+      animation-range: cover calc(14% + var(--k) * 34%) cover calc(20% + var(--k) * 34%);
+    }
+  }
+}
+@keyframes stmt-light {
+  from { opacity: 0.18; }
+  to { opacity: 1; }
+}
+
+/* ---- Lines: the triptych --------------------------------------------- */
+.lines-col + .lines-col {
+  border-top: 1px solid var(--rule);
+}
+.lines-stream {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 100%;
+  height: 8px;
+  color: var(--navy);
+  opacity: 0.55;
+  background-repeat: repeat-x;
+}
+.lines-stream-products {
+  background-image: radial-gradient(circle, currentColor 1.1px, transparent 1.5px);
+  background-size: 7px 8px;
+  background-position: 0 50%;
+}
+.lines-stream-websites {
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px, 100% 1px;
+  background-position: 0 2px, 0 5px;
+}
+.lines-stream-operations {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8'%3E%3Cpath d='M0 4 Q5 0 10 4 T20 4' fill='none' stroke='%231c2a47' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 20px 8px;
+}
+@media (min-width: 1024px) {
+  .lines-col + .lines-col {
+    border-top: 0;
+  }
+  .lines-stream {
+    top: 0;
+    left: -4px;
+    width: 8px;
+    height: 100%;
+    background-repeat: repeat-y;
+  }
+  .lines-col:first-child .lines-stream {
+    left: -4px;
+  }
+  .lines-stream-products {
+    background-size: 8px 7px;
+    background-position: 50% 0;
+  }
+  .lines-stream-websites {
+    background-size: 1px 100%, 1px 100%;
+    background-position: 2px 0, 5px 0;
+  }
+  .lines-stream-operations {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='20'%3E%3Cpath d='M4 0 Q0 5 4 10 T4 20' fill='none' stroke='%231c2a47' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 8px 20px;
+  }
+  .lines-text {
+    transition: color 0.4s var(--ease), opacity 0.4s var(--ease);
+  }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lines-col:hover .lines-stream {
+    opacity: 0.9;
+    animation: stream-travel 1.6s linear infinite;
+  }
+  .lines-col:hover .lines-stream-products { --travel: 7px; }
+  .lines-col:hover .lines-stream-operations { --travel: 20px; }
+  .lines-col:hover .lines-stream-websites {
+    animation: none;
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
+      linear-gradient(to bottom, transparent, var(--cobalt) 45%, transparent);
+    background-size: 1px 100%, 1px 100%, 8px 120px;
+    background-position: 2px 0, 5px 0, 0 -120px;
+    background-repeat: no-repeat;
+    animation: pulse-travel 2.2s var(--ease) infinite;
+  }
+  .lines:has(.lines-col:hover) .lines-col:not(:hover) .lines-text {
+    opacity: 0.45;
+  }
+}
+@keyframes stream-travel {
+  from { background-position-y: 0; }
+  to { background-position-y: var(--travel, 20px); }
+}
+@keyframes pulse-travel {
+  from { background-position: 2px 0, 5px 0, 0 -120px; }
+  to { background-position: 2px 0, 5px 0, 0 calc(100% + 120px); }
+}
+
+/* ---- Products chapter ------------------------------------------------ */
+.dot-grid-fine {
+  background-image: radial-gradient(circle, rgb(28 42 71 / 0.13) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse at 50% 45%, black 30%, transparent 78%);
+}
+.kx-marker,
+.kx-num {
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.kx:has(.kx-cap[data-cap="1"]:hover) .kx-marker[data-cap="1"],
+.kx:has(.kx-cap[data-cap="2"]:hover) .kx-marker[data-cap="2"],
+.kx:has(.kx-cap[data-cap="3"]:hover) .kx-marker[data-cap="3"] {
+  transform: translate(-50%, -50%) scale(1.3);
+  box-shadow: 0 0 0 10px rgb(52 97 240 / 0.18);
+}
+.kx-cap:hover .kx-num {
+  transform: scale(1.12);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kx-marker {
+    animation: marker-breathe 3.2s var(--ease) infinite;
+  }
+  .kx-marker[data-cap="2"] { animation-delay: 0.6s; }
+  .kx-marker[data-cap="3"] { animation-delay: 1.2s; }
+}
+@keyframes marker-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(52 97 240 / 0.25); }
+  50% { box-shadow: 0 0 0 9px rgb(52 97 240 / 0); }
+}
+
+.ms-detail {
+  animation: fade-in 0.35s var(--ease) both;
+}
+
+/* ---- Operations: day to night --------------------------------------- */
+.dusk {
+  background: linear-gradient(
+    to bottom,
+    var(--paper-2) 0%,
+    #d9dde6 22%,
+    #8b93a8 48%,
+    #2b3753 74%,
+    var(--navy-deep) 100%
+  );
+}
+.night-grid {
+  background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(100% / 12 - 1px), rgb(255 255 255 / 0.035) calc(100% / 12 - 1px), rgb(255 255 255 / 0.035) calc(100% / 12));
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+}
+.cov-strip {
+  transition: transform 1.2s var(--ease);
+}
+.cov-now {
+  transition: left 1s linear;
+}
+/* The waveform stream runs down the services index's left edge. */
+.ops-index::before {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='20'%3E%3Cpath d='M4 0 Q0 5 4 10 T4 20' fill='none' stroke='white' stroke-opacity='.28' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 8px 20px;
+  display: none;
+}
+@media (min-width: 1280px) {
+  .ops-index::before { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cov-strip, .cov-now { transition: none; }
+}
+
+/* ---- Dawn (night -> paper) + form fields ------------------------------ */
+.dawn {
+  background: linear-gradient(to bottom, var(--navy-deep) 0%, #2b3753 26%, #8b93a8 54%, #d9dde6 78%, var(--paper) 100%);
+}
+.field {
+  padding-top: 22px;
+}
+.field-input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 0 10px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  border-radius: 0;
+  font-size: 16px; /* 16px stops iOS Safari zooming on focus */
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+@media (min-width: 1024px) {
+  .field-input { font-size: 17px; }
+}
+.field-input::placeholder {
+  color: #aab0bd;
+}
+.field-input:focus,
+.field-input:focus-visible {
+  border-bottom-color: var(--cobalt);
+  box-shadow: 0 1px 0 0 var(--cobalt);
+  outline: none;
+}
+.field-input:user-invalid {
+  border-bottom-color: #c4352b;
+}
+
+/* Range input: hairline track, cobalt fill to the thumb (--p). */
+.sim-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+.sim-range::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--cobalt) var(--p), var(--rule-strong) var(--p));
+}
+.sim-range::-moz-range-track {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--rule-strong);
+}
+.sim-range::-moz-range-progress {
+  height: 2px;
+  background: var(--cobalt);
+}
+.sim-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -8px;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--cobalt);
+  box-shadow: 0 2px 6px rgb(14 20 36 / 0.18);
+}
+.sim-range::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--cobalt);
+}
+
+.t-hero {
+  font-size: clamp(44px, min(5.7vw, 10.4svh), 96px);
+  line-height: 0.95;
+  letter-spacing: -0.048em;
+  font-weight: 560;
+}
+
+/* ---- Links & buttons ---------------------------------------------------- */
+.u-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.45s var(--ease);
+}
+.u-link:hover,
+.u-link:focus-visible {
+  background-size: 100% 1px;
+}
+.btn-arrow {
+  transition: transform 0.35s var(--ease);
+}
+.btn:hover .btn-arrow,
+.btn:focus-visible .btn-arrow {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   LEGACY tokens (design system v8) - still used by /products, /services,
+   /about and /contact until they are rebuilt. Remove in phase 4.
+   ========================================================================== */
 :root {
   /* System-font stacks - -apple-system/BlinkMacSystemFont resolve to San
      Francisco on Apple devices (the actual mechanism Apple's own web
@@ -68,45 +628,7 @@
   --mobile-nav-bg: rgba(255, 255, 255, 0.92);
 }
 
-/* Design system v8 dark - the same Live Desk system, lit at night. Only the
-   page-level tokens flip; --lw-* (content living inside a browser/app
-   window) stays constant on purpose, since that's real software chrome
-   being depicted, not the page it floats on. Toggled via [data-theme] on
-   <html>, set before paint by an inline script in layout.tsx to avoid a
-   flash, and persisted through ThemeToggle. Values are the site's original
-   dark "instrument" palette, carried over rather than re-derived. */
-:root[data-theme="dark"] {
-  --bg: #050505;
-  --bg-raised: #0a0a0c;
-  --surface: #101114;
-  --surface-2: #17181c;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text-1: #ffffff;
-  --text-2: #b7bcc5;
-  --text-3: #6b7080;
-  --accent: #4f8dff;
-  --accent-strong: #7ccbff;
-  --accent-dim: rgba(79, 141, 255, 0.14);
-  --glow: rgba(79, 141, 255, 0.35);
-  --trace: #6e9cd9;
-  --trace-dim: rgba(110, 156, 217, 0.14);
-  --success: #57d9a3;
-  --warning: #c792ff;
-  --error: #ff5c7a;
-  --glass-bg: rgba(255, 255, 255, 0.04);
-  --glass-border: rgba(255, 255, 255, 0.1);
 
-  --menubar-bg: rgba(5, 5, 5, 0.5);
-  --menubar-bg-scrolled: rgba(10, 10, 12, 0.75);
-  --mobile-nav-bg: rgba(10, 10, 12, 0.92);
-}
-
-@theme inline {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --font-brand: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
 
 *,
 *::before,
@@ -124,9 +646,8 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 2px;
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -137,6 +658,7 @@ textarea:focus-visible,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
@@ -144,18 +666,19 @@ textarea:focus-visible,
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--text-1);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.6;
 }
 
 ::selection {
-  background: rgba(47, 111, 237, 0.18);
-  color: var(--text-1);
+  background: rgba(52, 97, 240, 0.16);
+  color: var(--ink);
 }
 
 ::-webkit-scrollbar {
@@ -780,79 +1303,4 @@ select {
   .ambient-float {
     animation: none;
   }
-}
-
-/* Dark-mode primitive overrides - the handful of surfaces whose shadow or
-   gradient stops are hand-tuned rather than derived from --text-1/--border
-   (which already flip correctly on their own). Each mirrors the pre-Live-Desk
-   dark "instrument" treatment: frosted dark glass instead of a white card,
-   black-based shadows instead of ink-on-white ones. */
-:root[data-theme="dark"] .window-chrome {
-  background-color: var(--glass-bg);
-  backdrop-filter: blur(24px) saturate(140%);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
-  box-shadow:
-    0 40px 80px -32px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-:root[data-theme="dark"] .window-chrome-bar {
-  background-color: rgba(255, 255, 255, 0.02);
-}
-:root[data-theme="dark"] .browser-chrome {
-  border-color: rgba(255, 255, 255, 0.06);
-  box-shadow:
-    0 60px 120px -32px rgba(0, 0, 0, 0.65),
-    0 0 0 1px rgba(255, 255, 255, 0.06);
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="dark"] .window-chrome:hover {
-    box-shadow:
-      0 52px 100px -30px rgba(0, 0, 0, 0.65),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  }
-  :root[data-theme="dark"] .browser-chrome:hover {
-    box-shadow:
-      0 70px 140px -30px rgba(0, 0, 0, 0.75),
-      0 0 0 1px rgba(255, 255, 255, 0.08);
-  }
-}
-:root[data-theme="dark"] .terminal-chrome {
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 60px 120px -32px rgba(0, 0, 0, 0.6);
-}
-:root[data-theme="dark"] .card-elevated {
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-}
-:root[data-theme="dark"] .card-elevated:hover {
-  box-shadow: 0 24px 48px -20px color-mix(in srgb, var(--accent) 30%, transparent);
-}
-:root[data-theme="dark"] .desk-surface {
-  background:
-    radial-gradient(ellipse 50% 40% at 15% 15%, rgba(79, 141, 255, 0.16), transparent 60%),
-    radial-gradient(ellipse 45% 35% at 85% 75%, rgba(199, 146, 255, 0.1), transparent 60%),
-    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(255, 255, 255, 0.03), transparent 70%);
-}
-:root[data-theme="dark"] .cursor-light {
-  background: radial-gradient(
-    600px circle at var(--cursor-x, 50%) var(--cursor-y, 30%),
-    rgba(79, 141, 255, 0.14),
-    transparent 60%
-  );
-}
-:root[data-theme="dark"] .noise::after {
-  opacity: 1;
-}
-
-/* Brand mark - the 3D monogram cut from the master logo, kept as a raster so
-   it keeps its dimensional shading. Two versions (navy for light, a light
-   version for dark) toggled on the [data-theme] set before paint in
-   layout.tsx, so the mark always has contrast against the chrome behind it. */
-.brand-mark--dark {
-  display: none;
-}
-:root[data-theme="dark"] .brand-mark--light {
-  display: none;
-}
-:root[data-theme="dark"] .brand-mark--dark {
-  display: block;
 }

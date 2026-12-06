@@ -104,3 +104,14 @@ export const mailJourneys: MailJourney[] = [
     ],
   },
 ];
+
+/** What a stage shows once the run has reached it: stages after the stop
+ *  never ran; the stopping stage fails (or flags, when its finding is a
+ *  flag rather than a hard failure) unless the email is clean. */
+export function checkpointStatus(journey: MailJourney, index: number): CheckpointStatus {
+  if (index > journey.stoppedAt) return "pending";
+  if (index === journey.stoppedAt && journey.verdict !== "Clean") {
+    return journey.checkpoints[index].detail.toLowerCase().includes("flag") ? "flag" : "fail";
+  }
+  return "pass";
+}

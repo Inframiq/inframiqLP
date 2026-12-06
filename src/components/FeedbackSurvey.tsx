@@ -67,9 +67,9 @@ export default function FeedbackSurvey({ context, email }: FeedbackSurveyProps) 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3 }}
-        className="flex items-center justify-center gap-1.5 text-[12px] text-[var(--lw-text-3)] mt-5"
+        className="mt-8 flex items-center gap-2 text-[14px] text-graphite"
       >
-        <CheckCircle2 size={12} className="text-[var(--lw-accent)]" />
+        <CheckCircle2 size={14} className="text-cobalt" />
         Thanks for the feedback.
       </motion.p>
     );
@@ -81,30 +81,29 @@ export default function FeedbackSurvey({ context, email }: FeedbackSurveyProps) 
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: 0.15 }}
       onSubmit={handleSubmit}
-      className="mt-6 pt-5 border-t border-[var(--lw-border)] text-left"
+      className="mt-10 border-t border-rule pt-8 text-left"
     >
-      <p className="text-[12px] text-[var(--lw-text-2)] mb-3.5">
+      <p className="mb-6 text-[15px] text-graphite">
         One quick favor, totally optional - helps us improve this page.
       </p>
-      <div className="space-y-2.5">
+      <div>
         {questions.map((q) => (
-          <div key={q.key}>
-            <label className="block text-[11px] text-[var(--lw-text-2)] mb-1">{q.label}</label>
+          <label key={q.key} className="field block">
+            <span className="text-[13px] text-graphite">{q.label}</span>
             <textarea
               rows={1}
               value={answers[q.key]}
               onChange={(e) => setAnswers({ ...answers, [q.key]: e.target.value })}
-              className="w-full bg-[var(--lw-surface)] border border-[var(--lw-border-strong)] rounded-md px-3 py-2 text-[12.5px] text-[var(--lw-text-1)] placeholder-[var(--lw-text-3)] focus:border-[var(--lw-accent)]/60 transition-all duration-150 resize-none"
+              className="field-input resize-none"
             />
-          </div>
+          </label>
         ))}
       </div>
-      <div className="flex items-center gap-3 mt-3.5">
+      <div className="mt-6 flex items-center gap-5">
         <button
           type="submit"
           disabled={status === "sending"}
-          className="h-8 px-4 rounded-md text-white text-[12px] font-medium active:scale-[0.98] disabled:opacity-50 transition-all duration-150"
-          style={{ backgroundColor: "var(--lw-accent)" }}
+          className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-white transition-colors duration-300 hover:bg-navy disabled:opacity-50"
         >
           {status === "sending" ? "Sending…" : "Send feedback"}
         </button>
@@ -112,7 +111,7 @@ export default function FeedbackSurvey({ context, email }: FeedbackSurveyProps) 
           type="button"
           onClick={handleSkip}
           disabled={status === "sending"}
-          className="text-[12px] text-[var(--lw-text-3)] hover:text-[var(--lw-text-1)] transition-colors duration-150"
+          className="text-[14px] text-mute transition-colors duration-150 hover:text-ink"
         >
           Skip
         </button>

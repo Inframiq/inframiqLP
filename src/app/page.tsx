@@ -1,30 +1,35 @@
-import { Suspense } from "react";
-import HeroSection from "@/components/HeroSection";
-import TheSplit from "@/components/TheSplit";
-import TheStandard from "@/components/TheStandard";
-import ProductsShowcase from "@/components/ProductsShowcase";
-import PainPointSection from "@/components/PainPointSection";
-import TheNumbers from "@/components/TheNumbers";
-import TheCrew from "@/components/TheCrew";
-import ClosingStatement from "@/components/ClosingStatement";
-import DemoSection from "@/components/DemoSection";
-import Footer from "@/components/Footer";
+import Hero from "@/components/home/Hero";
+import Statement from "@/components/home/Statement";
+import Lines from "@/components/home/Lines";
+import ProductsChapter from "@/components/home/ProductsChapter";
+import WebsitesChapter from "@/components/home/WebsitesChapter";
+import OperationsChapter from "@/components/home/OperationsChapter";
+import WhyInframiq from "@/components/home/WhyInframiq";
+import Closing from "@/components/home/Closing";
+import BowlDivider from "@/components/brand/BowlDivider";
+import SiteFooter from "@/components/footer/SiteFooter";
 
+// The homepage as one continuous piece: the convergence (hero), the thesis,
+// the three lines, one chapter per line (day to night through Operations),
+// the principles (back to day), and the close.
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[var(--bg)]">
-      <HeroSection />
-      <TheSplit />
-      <TheStandard />
-      <ProductsShowcase />
-      <PainPointSection />
-      <TheNumbers />
-      <TheCrew />
-      <ClosingStatement />
-      <Suspense fallback={null}>
-        <DemoSection />
-      </Suspense>
-      <Footer />
+    <main id="main" className="min-h-screen bg-paper">
+      <Hero />
+      <Statement />
+      <Lines />
+      <div className="bg-paper pt-16" aria-hidden>
+        <BowlDivider />
+      </div>
+      <ProductsChapter />
+      <WebsitesChapter />
+      <OperationsChapter />
+      <WhyInframiq />
+      <div className="bg-paper" aria-hidden>
+        <BowlDivider />
+      </div>
+      <Closing />
+      <SiteFooter />
     </main>
   );
 }

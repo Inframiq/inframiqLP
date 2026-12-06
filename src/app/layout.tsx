@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-import Navbar from "@/components/Navbar";
-import EntryLoaderProvider from "@/components/EntryLoaderProvider";
+import SiteNav from "@/components/nav/SiteNav";
 import PostHogProvider from "@/components/PostHogProvider";
+import RevealObserver from "@/components/RevealObserver";
+import { geist, geistMono } from "@/lib/fonts";
 import { team } from "@/lib/team";
 import "./globals.css";
-
-// Typography runs on the platform system-font stack rather than a bundled
-// webfont - -apple-system/BlinkMacSystemFont resolve to San Francisco on
-// Apple devices (SF isn't licensed for arbitrary @font-face embedding, so
-// this is the actual mechanism Apple's own web properties use), falling
-// back to Segoe UI/Roboto elsewhere. One stack for body, display, and UI;
-// the mono stack below is the equivalent system pairing (SF Mono locally,
-// sane monospace fallbacks elsewhere) for data/status/timestamp text.
 
 // www is the canonical host - the apex domain redirects to it at the DNS/
 // Vercel level, so every URL emitted here (canonical, OG, schema, sitemap)
@@ -124,11 +117,11 @@ const organizationJsonLd = {
       "@type": "Offer",
       itemOffered: {
         "@type": "SoftwareApplication",
-        name: "Career Copilot",
+        name: "KripaX",
         applicationCategory: "BusinessApplication",
         description:
-          "AI job-application assistant that scores how well a resume matches a job description with a real ATS compatibility score, tailors bullet points to the job's keywords, and generates interview questions grounded in the role and the candidate's resume.",
-        url: "https://resumebuilder.inframiq.com",
+          "Résumé tailoring for a specific job description: KripaX rewrites résumé bullets in the job's own language, shows the ATS match score as each change is accepted, flags numbers and skills the candidate didn't write, and generates interview questions from the posting and the résumé.",
+        url: "https://kripax.inframiq.com",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         provider: { "@type": "Organization", name: SITE_NAME },
       },
@@ -158,38 +151,28 @@ const organizationJsonLd = {
   ],
 };
 
-// Sets data-theme on <html> before first paint - reading the stored
-// preference, defaulting to light for first-time visitors (not system
-// preference) - so toggling never causes a flash of the wrong theme on
-// load or on repeat visits.
-const themeInitScript = `
-(function () {
-  try {
-    var stored = localStorage.getItem("inframiq-theme");
-    var theme = stored === "dark" || stored === "light" ? stored : "light";
-    document.documentElement.setAttribute("data-theme", theme);
-  } catch (e) {}
-})();
-`;
+// Marks <html> as JS-capable before first paint, so the CSS reveal system
+// only holds elements back when something is running to release them.
+const jsFlagScript = `document.documentElement.classList.add("js")`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="bg-[var(--bg)]" suppressHydrationWarning>
+    // suppressHydrationWarning: only for the "js" class the inline script
+    // adds to <html> before React hydrates.
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: jsFlagScript }} />
       </head>
-      <body className="bg-[var(--bg)] pb-16 md:pb-0">
+      <body className="bg-paper text-ink antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <EntryLoaderProvider>
-          {/* Rendered here (not per-page) so it never remounts or gets swept
-              into the page-transition animation in template.tsx - it stays
-              fixed while the page content underneath slides. */}
-          <Navbar />
-          {children}
-        </EntryLoaderProvider>
+        {/* Rendered here (not per-page) so it never remounts or gets swept
+            into the page-transition fade in template.tsx. */}
+        <SiteNav />
+        {children}
+        <RevealObserver />
         <Analytics />
         <SpeedInsights />
         <PostHogProvider />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import Footer from "@/components/Footer";
+import SiteFooter from "@/components/footer/SiteFooter";
 import DemoSection from "@/components/DemoSection";
 
 const TITLE = "Contact";
@@ -31,7 +31,7 @@ export default function ContactPage() {
       <Suspense fallback={null}>
         <DemoSection standalone />
       </Suspense>
-      <Footer />
+      <SiteFooter />
     </main>
   );
 }

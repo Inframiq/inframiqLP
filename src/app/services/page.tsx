@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Footer from "@/components/Footer";
+import SiteFooter from "@/components/footer/SiteFooter";
 import ServicesContent from "@/components/ServicesContent";
 
 const TITLE = "Services";
@@ -28,7 +28,7 @@ export default function ServicesPage() {
   return (
     <main className="min-h-screen bg-[var(--bg)]">
       <ServicesContent />
-      <Footer />
+      <SiteFooter />
     </main>
   );
 }

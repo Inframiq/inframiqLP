@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Footer from "@/components/Footer";
+import SiteFooter from "@/components/footer/SiteFooter";
 import AboutContent from "@/components/AboutContent";
 import { team } from "@/lib/team";
 
@@ -54,7 +54,7 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(teamJsonLd) }}
       />
       <AboutContent />
-      <Footer />
+      <SiteFooter />
     </main>
   );
 }

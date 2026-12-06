@@ -5,7 +5,7 @@
 // as "which angle won," not just "which string won."
 
 export interface HeadlineVariant {
-  id: "a" | "b" | "c" | "d";
+  id: "a" | "b" | "c" | "d" | "e";
   angle: string;
   headline: string;
 }
@@ -14,6 +14,9 @@ export interface HeadlineGroup {
   key: string;
   /** Query param that selects a variant for this group, e.g. ?main=b */
   param: string;
+  /** Variant served when no (or an unknown) ?<param>= is requested. Omitted
+   *  groups fall back to their first variant. */
+  defaultId?: HeadlineVariant["id"];
   variants: readonly HeadlineVariant[];
 }
 
@@ -21,6 +24,9 @@ export const headlineGroups = {
   main: {
     key: "main",
     param: "main",
+    // The redesign's hero headline (approved 2026-12-07). Appended as "e" so
+    // existing ?main=a..d links and their analytics stay exactly as they were.
+    defaultId: "e",
     variants: [
       // Control - current live copy (Hero H1).
       { id: "a", angle: "product-transparency", headline: "We don't describe our software. We open it." },
@@ -30,6 +36,8 @@ export const headlineGroups = {
       { id: "c", angle: "support-and-software-duality", headline: "24/7 support, built by the same team that engineers your security software." },
       // Verbatim from TheNumbers's heading.
       { id: "d", angle: "early-stage-credibility", headline: "An early-stage company built like it isn't." },
+      // The three real business lines, in the order the site presents them.
+      { id: "e", angle: "three-lines", headline: "Products, websites, and the people who answer." },
     ],
   },
   "mail-shield": {
@@ -77,3 +85,13 @@ export const headlineGroups = {
 } as const satisfies Record<string, HeadlineGroup>;
 
 export type HeadlineGroupKey = keyof typeof headlineGroups;
+
+/** Requested id -> group default -> first variant. Pure, so both the client
+ *  hook and the Suspense fallback resolve identically. */
+export function resolveVariant(group: HeadlineGroup, requested: string | null): HeadlineVariant {
+  return (
+    group.variants.find((v) => v.id === requested) ??
+    group.variants.find((v) => v.id === group.defaultId) ??
+    group.variants[0]
+  );
+}

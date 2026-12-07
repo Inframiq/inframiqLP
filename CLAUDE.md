@@ -14,7 +14,7 @@ npm run start    # serve production build
 npm test         # node --test on tests/*.test.mjs (pure modules in src/lib)
 ```
 
-Tests run on Node's built-in runner with native TypeScript type-stripping, so the modules they import (`src/lib/iq/geometry.ts`, `src/lib/hero/streams.ts`, `src/lib/time/zones.ts`, `headlineVariants.ts`, `mailShieldJourneys.ts`, `simulynPricing.ts`, `kripaxReview.ts`, `painPoints.ts`, `mailTemplates.ts`, `productFaq.ts`, `services.ts`, `company.ts`) must stay pure: no `@/` imports. Relative imports between them use the `.ts` extension (`allowImportingTsExtensions` is on).
+Tests run on Node's built-in runner with native TypeScript type-stripping, so the modules they import (`src/lib/iq/geometry.ts`, `src/lib/hero/streams.ts`, `src/lib/time/zones.ts`, `headlineVariants.ts`, `mailShieldJourneys.ts`, `simulynPricing.ts`, `kripaxReview.ts`, `painPoints.ts`, `mailTemplates.ts`, `productFaq.ts`, `services.ts`, `company.ts`, `privacy.ts`) must stay pure: no `@/` imports. Relative imports between them use the `.ts` extension (`allowImportingTsExtensions` is on).
 
 ## Stack
 
@@ -42,6 +42,7 @@ Tests run on Node's built-in runner with native TypeScript type-stripping, so th
 | `/services` | `src/app/services/page.tsx` | "Two doors": one link to `/websites`, one to `/operations` |
 | `/about` | `src/app/about/page.tsx` | Story (drop cap), vision & mission, timeline, values as quotations, crew ledger from `team.ts`; copy in `src/lib/company.ts`; page-level `Person` JSON-LD |
 | `/contact` | `src/app/contact/page.tsx` | `ContactForm` (in `Suspense`, `?product=` prefill), contact details, `TeamClock` (IST, after mount), `requestChecklist` |
+| `/privacy` | `src/app/privacy/page.tsx` | The policy as a document; text in `src/lib/privacy.ts` (tested against what the code does: update it when analytics, forms or the survey change) |
 
 `SiteNav` is rendered once in `src/app/layout.tsx`; each page renders its content plus `<SiteFooter />`. Page-level `metadata` exports live in the route file. Where things link to lives in `src/lib/site.ts` (`routes`, `contact`, `productList`): change targets there, not in components.
 

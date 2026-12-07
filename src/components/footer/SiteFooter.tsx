@@ -86,8 +86,13 @@ export default function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-white/10 py-6 text-[13px] text-white/45 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {contact.legalName}
+          <p className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span>
+              © {year} {contact.legalName}
+            </span>
+            <Link href={routes.privacy} className="text-white/60 hover:text-white">
+              Privacy
+            </Link>
           </p>
           <Link href={routes.home} className="flex items-center gap-2 text-white/60 hover:text-white" aria-label="Inframiq home">
             <IqMark className="h-4 w-auto" />

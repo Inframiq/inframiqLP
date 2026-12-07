@@ -1,24 +1,25 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import FeedbackSurvey from "@/components/FeedbackSurvey";
 import { buildConsultationMailto } from "@/lib/mailTemplates";
-import { contact } from "@/lib/site";
+import { contact, routes } from "@/lib/site";
 
 // The consultation request. Same fields, validation, ?product= prefill and
 // mailto handoff as the original DemoSection: the visitor's own mail app
 // sends it, pre-filled from buildConsultationMailto. No backend round-trip.
 
 /** Reads ?product= (so it must sit inside <Suspense>). */
-export default function ContactForm() {
+export default function ContactForm({ showEmailLink = true }: { showEmailLink?: boolean }) {
   const product = useSearchParams().get("product");
-  return <ContactFormBase key={product ?? ""} product={product} />;
+  return <ContactFormBase key={product ?? ""} product={product} showEmailLink={showEmailLink} />;
 }
 
 /** The form itself; also the Suspense fallback (no prefill), so the server
  *  HTML always contains a complete form. */
-export function ContactFormBase({ product }: { product: string | null }) {
+export function ContactFormBase({ product, showEmailLink = true }: { product: string | null; showEmailLink?: boolean }) {
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState(() => ({
     name: "",
@@ -78,7 +79,7 @@ export function ContactFormBase({ product }: { product: string | null }) {
           <textarea
             name="message"
             rows={3}
-            placeholder="Briefly describe your support needs or current challenges..."
+            placeholder="What are you working on? A product, a website, or your support line."
             value={form.message}
             onChange={(e) => setForm({ ...form, message: e.target.value })}
             className="field-input resize-none"
@@ -89,14 +90,21 @@ export function ContactFormBase({ product }: { product: string | null }) {
             Send request
             <span aria-hidden className="btn-arrow inline-block">→</span>
           </button>
-          <p className="text-[14px] text-mute">
-            Prefer email?{" "}
-            <a href={`mailto:${contact.email}`} className="u-link text-ink">
-              {contact.email}
-            </a>
-          </p>
+          {showEmailLink && (
+            <p className="text-[14px] text-mute">
+              Prefer email?{" "}
+              <a href={`mailto:${contact.email}`} className="u-link text-ink">
+                {contact.email}
+              </a>
+            </p>
+          )}
         </div>
-        <p className="mt-4 text-[13px] text-mute">Opens your email app with the request filled in. No credit card required. We respect your privacy.</p>
+        <p className="mt-4 text-[13px] text-mute">
+          Opens your email app with the request filled in. No credit card required.{" "}
+          <Link href={routes.privacy} className="u-link text-graphite">
+            Privacy policy
+          </Link>
+        </p>
       </form>
     </div>
   );

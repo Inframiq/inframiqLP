@@ -50,13 +50,13 @@ export default function ServicesPage() {
             href={d.href}
             data-nav-theme={d.dark ? "dark" : "light"}
             className={`group relative flex min-w-0 flex-col justify-end px-5 pb-16 pt-[calc(var(--nav-h)+56px)] outline-offset-[-6px] outline-cobalt focus-visible:outline-2 md:px-10 md:pb-20 lg:px-[clamp(32px,4vw,72px)] lg:pt-24 ${
-              d.dark ? "bg-navy-deep text-white" : "bg-paper text-ink"
+              d.dark ? "border-b border-white/10 bg-navy-deep text-white lg:border-b-0" : "bg-paper text-ink"
             }`}
           >
             <PillarGlyph
               line={d.line}
               mode="outline"
-              className={`pointer-events-none absolute right-[clamp(24px,4vw,72px)] top-[calc(var(--nav-h)+40px)] h-[clamp(120px,18vw,260px)] lg:top-10 w-auto ${
+              className={`pointer-events-none absolute right-[clamp(24px,4vw,72px)] hidden md:block top-[calc(var(--nav-h)+40px)] h-[clamp(120px,18vw,260px)] lg:top-10 w-auto ${
                 d.dark ? "text-white/15" : "text-navy/20"
               }`}
             />

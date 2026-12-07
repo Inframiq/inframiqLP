@@ -39,8 +39,8 @@ export default function ContactPage() {
               Products, websites or a support line: tell us what you need and we&rsquo;ll reach out within one business day.
             </p>
             <div className="fade-up mt-12 max-w-[640px] md:mt-16" style={{ "--d": "180ms" } as React.CSSProperties}>
-              <Suspense fallback={<ContactFormBase product={null} />}>
-                <ContactForm />
+              <Suspense fallback={<ContactFormBase product={null} showEmailLink={false} />}>
+                <ContactForm showEmailLink={false} />
               </Suspense>
             </div>
           </div>

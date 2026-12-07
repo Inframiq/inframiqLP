@@ -36,38 +36,37 @@ function Copy() {
 }
 
 export default function Hero() {
+  // The copy renders once (one h1, one headline_variant_seen per visit); the
+  // art differs by breakpoint: a stage behind the copy at lg, a block above
+  // it below lg.
   return (
     <section data-nav-theme="light" aria-label="Introduction" className="relative bg-paper">
-      {/* Desktop: copy left, the convergence filling the stage behind it. */}
-      <div className="relative hidden h-[min(100svh,980px)] min-h-[680px] overflow-hidden lg:block">
-        <div aria-hidden className="frame pointer-events-none absolute inset-0">
+      <div className="relative lg:h-[min(100svh,980px)] lg:min-h-[680px] lg:overflow-hidden">
+        {/* Desktop: the convergence filling the stage behind the copy. */}
+        <div aria-hidden className="frame pointer-events-none absolute inset-0 hidden lg:block">
           <div className="col-guides h-full w-full" />
         </div>
         {/* The stage shares the content frame's 1440px width, so the stream
             labels line up with the copy on any screen. */}
-        <div className="hero-stage hero-art absolute inset-y-0 left-1/2 w-full max-w-[1440px] -translate-x-1/2">
+        <div className="hero-stage hero-art absolute inset-y-0 left-1/2 hidden w-full max-w-[1440px] -translate-x-1/2 lg:block">
           <DesktopPosters layer="base" />
           <HeroCanvasLoader variant="desktop" />
           <DesktopPosters layer="mark" />
         </div>
-        <div className="frame relative flex h-full flex-col justify-center pb-[clamp(128px,18svh,176px)] pt-[calc(var(--nav-h)+16px)]">
-          <div className="max-w-[58%]">
-            <Copy />
-          </div>
-        </div>
-      </div>
 
-      {/* Below lg: the visual as its own block, then the copy. */}
-      <div className="lg:hidden">
-        <div className="pt-[var(--nav-h)]">
+        {/* Below lg: the visual as its own block above the copy. */}
+        <div className="pt-[var(--nav-h)] lg:hidden">
           <div className="hero-art relative mx-auto w-full max-w-[560px]">
             <PosterSvg frame="mobile" layer="base" className="block h-auto w-full" />
             <HeroCanvasLoader variant="mobile" />
             <PosterSvg frame="mobile" layer="mark" className="pointer-events-none absolute inset-0 h-full w-full" />
           </div>
         </div>
-        <div className="frame pb-16 pt-4">
-          <Copy />
+
+        <div className="frame relative pb-16 pt-4 lg:flex lg:h-full lg:flex-col lg:justify-center lg:pb-[clamp(128px,18svh,176px)] lg:pt-[calc(var(--nav-h)+16px)]">
+          <div className="lg:max-w-[58%]">
+            <Copy />
+          </div>
         </div>
       </div>
     </section>

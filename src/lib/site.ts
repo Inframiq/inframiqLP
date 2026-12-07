@@ -7,6 +7,7 @@ export const routes = {
   operations: "/operations",
   about: "/about",
   contact: "/contact",
+  privacy: "/privacy",
   /** The KripaX app itself (external). Its page on this site is kripaxPage. */
   kripax: "https://kripax.inframiq.com",
   kripaxPage: "/products/kripax",

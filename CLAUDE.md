@@ -49,7 +49,7 @@ Tests run on Node's built-in runner with native TypeScript type-stripping, so th
 ### Homepage sections
 
 `src/app/page.tsx` stacks these in order (all in `src/components/home/`):
-1. `Hero` — headline (A/B via `HeadlineVariant group="main"`), the three streams converging into the iq mark: a server-rendered SVG poster (`HeroPoster`) that is complete on its own, plus a canvas (`HeroCanvas`, mounted after idle by `HeroCanvasLoader`, never under reduced motion) that animates the same streams
+1. `Hero` — headline (A/B via `HeadlineVariant group="main"`) beside the solid iq mark on a soft cobalt wash: a static server-rendered SVG (`HeroPoster`, placed per frame by `heroLayout()` in `src/lib/hero/streams.ts`) at `lg`, a smaller `IqMark` above the copy below `lg`. The streams and their canvas were removed (2026-12-07); the stream helpers in `streams.ts` are unused
 2. `Lines` (id="lines") — the three lines of work as a triptych
 3. `ProductsChapter` (id="products") — KripaX showcase with the working review card (`ReviewDemo markers`); Mail Shield (`PipelineDemo`) and Simulyn (`SimulynSimulator`) as labelled illustrations. The demos live in `src/components/demos/` and are shared with the product pages
 4. `WebsitesChapter` (id="websites") — illustrative wireframes (`WebsitePlate`)

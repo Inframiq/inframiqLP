@@ -235,51 +235,6 @@ html.js [data-reveal]:not([data-inview]).stroke-draw {
 }
 .hero-gap-2 { margin-top: clamp(20px, 3.6svh, 36px); }
 .hero-gap-3 { margin-top: clamp(24px, 4.2svh, 44px); }
-/* Poster -> canvas handover. With JS, the poster's streams and mark wait for
-   the canvas (which draws the streams in and marks each part built); if it
-   never arrives they appear anyway after a short fallback delay. Without JS
-   and under reduced motion they show immediately. */
-.hero-streams,
-.mark-part {
-  transition: opacity 0.9s var(--ease);
-}
-html.js .hero-art .hero-streams {
-  opacity: 0;
-  animation: fade-in 1s var(--ease) 2s forwards;
-}
-html.js .hero-art .mark-part {
-  opacity: 0.07;
-  animation: mark-fill 0.9s var(--ease) 2.4s forwards;
-}
-@keyframes mark-fill {
-  from { opacity: 0.07; }
-  to { opacity: 1; }
-}
-html.js .hero-art[data-canvas] .hero-streams {
-  animation: none;
-  opacity: 0;
-}
-html.js .hero-art[data-built] .mark-part {
-  animation: none;
-}
-html.js .hero-art[data-built~="dot"] .mark-dot,
-html.js .hero-art[data-built~="stem"] .mark-stem,
-html.js .hero-art[data-built~="bowl"] .mark-bowl {
-  opacity: 1;
-}
-.hero-canvas {
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
-}
-.hero-canvas[data-on] {
-  opacity: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  html.js .hero-art .hero-streams,
-  html.js .hero-art .mark-part {
-    opacity: 1;
-  }
-}
 /* ---- Lines: the triptych --------------------------------------------- */
 .lines-col + .lines-col {
   border-top: 1px solid var(--rule);

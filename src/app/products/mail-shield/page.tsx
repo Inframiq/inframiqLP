@@ -74,14 +74,14 @@ export default function MailShieldPage() {
               Checked on open, not after the click.
             </h2>
           </div>
-          <ol className="border-t border-rule-strong/60 lg:col-span-7">
-            {productFeatures["mail-shield"].map((f, i) => (
-              <li key={f} className="flex items-baseline gap-5 border-b border-rule-strong/60 py-5">
-                <span className="font-mono text-[11.5px] text-mute">{`0${i + 1}`}</span>
+          <ul className="border-t border-rule-strong/60 lg:col-span-7">
+            {productFeatures["mail-shield"].map((f) => (
+              <li key={f} className="flex items-baseline gap-4 border-b border-rule-strong/60 py-5">
+                <span aria-hidden className="h-[5px] w-[5px] shrink-0 translate-y-[-4px] rounded-full bg-navy" />
                 <span className="text-[clamp(18px,1.5vw,22px)] font-medium tracking-[-0.02em] text-ink">{f}</span>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </Section>
 

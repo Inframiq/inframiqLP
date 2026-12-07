@@ -41,7 +41,7 @@ export default function ProductsChapter() {
     <section id="products" data-nav-theme="light" className="relative scroll-mt-[var(--nav-h)] overflow-x-clip bg-white" aria-labelledby="products-title">
       <div className="frame pb-[clamp(96px,12vw,176px)] pt-[clamp(88px,10vw,152px)]">
         <div className="flex flex-col gap-5 border-b border-rule pb-8 md:flex-row md:items-end md:justify-between" data-reveal>
-          <Eyebrow index="01" className="fade-up">
+          <Eyebrow className="fade-up">
             Products
           </Eyebrow>
           <h2 id="products-title" className="fade-up max-w-[24ch] text-[17px] leading-[1.5] text-graphite md:text-right" style={{ "--d": "80ms" } as React.CSSProperties}>
@@ -100,7 +100,7 @@ export default function ProductsChapter() {
           <div className="flex flex-col gap-3 border-t border-rule pt-8 md:flex-row md:items-baseline md:justify-between" data-reveal>
             <Eyebrow className="fade-up">In development</Eyebrow>
             <p className="fade-up text-[15px] text-mute" style={{ "--d": "80ms" } as React.CSSProperties}>
-              Not released yet. The demos below are illustrations, not the products.
+              Not released yet. The demos below illustrate how each product will work.
             </p>
           </div>
           <div className="mt-12 grid gap-16 lg:grid-cols-12 lg:gap-6">

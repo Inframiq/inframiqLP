@@ -26,7 +26,7 @@ test("no invented numbers", () => {
 });
 
 test("websites copy names only the real points", () => {
-  assert.deepEqual([...websitePoints], ["Custom design, not a theme", "Booking & enquiry forms built in", "Fast, mobile-first, SEO-ready"]);
+  assert.deepEqual([...websitePoints], ["Designed from scratch for each business", "Booking & enquiry forms built in", "Fast, mobile-first, SEO-ready"]);
   assert.deepEqual(websiteKinds.map((k) => k.kind), ["hotel", "school", "restaurant"]);
 });
 

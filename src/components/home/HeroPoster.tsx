@@ -117,12 +117,11 @@ export function PosterSvg({ frame, layer, className = "" }: { frame: Frame; laye
       </g>
 
       <g className="text-mute" fontFamily="var(--font-geist-mono), ui-monospace, monospace" fontSize={mobile ? 9.5 : 11} letterSpacing={mobile ? 0.9 : 1.1}>
-        {LINES.map((l, i) => (
+        {LINES.map((l) => (
           <g key={l} fill="currentColor">
             <Glyph line={l} x={L.labelX} y={L.origins[l].y + 3.5} />
             <text x={L.labelX + 16} y={L.origins[l].y + 3.8}>
-              <tspan className="fill-ink">{`0${i + 1}`}</tspan>
-              {`  ${LABELS[l].toUpperCase()}`}
+              {LABELS[l].toUpperCase()}
             </text>
           </g>
         ))}

@@ -126,8 +126,7 @@ export default function SimulynPage() {
             {CAPABILITIES.map((c, i) => (
               <li key={c.feature} className="grid items-center gap-10 border-b border-rule py-14 md:py-20 lg:grid-cols-12 lg:gap-6">
                 <div className={`lg:col-span-5 ${i % 2 ? "lg:order-last lg:col-start-8" : ""}`}>
-                  <span className="font-mono text-[11.5px] text-mute">{`0${i + 1}`}</span>
-                  <h3 className="t-display-md mt-4 text-ink">{c.feature}</h3>
+                  <h3 className="t-display-md text-ink">{c.feature}</h3>
                   <p className="mt-4 max-w-[44ch] text-[16px] leading-[1.6] text-graphite md:text-[17px]">{c.body}</p>
                 </div>
                 <div className={`min-w-0 lg:col-span-6 ${i % 2 ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-7"}`}>{c.figure}</div>

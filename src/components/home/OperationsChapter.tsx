@@ -16,7 +16,7 @@ export default function OperationsChapter() {
         <div aria-hidden className="night-grid pointer-events-none absolute inset-0" />
         <div className="frame relative pb-[clamp(96px,12vw,176px)] pt-[clamp(40px,6vw,96px)]">
           <div className="flex flex-col gap-5 border-b border-white/10 pb-8 md:flex-row md:items-end md:justify-between" data-reveal>
-            <Eyebrow index="03" tone="dark" className="fade-up">
+            <Eyebrow tone="dark" className="fade-up">
               Operations
             </Eyebrow>
             <p className="fade-up max-w-[30ch] text-[17px] leading-[1.5] text-white/55 md:text-right" style={{ "--d": "80ms" } as React.CSSProperties}>
@@ -26,10 +26,10 @@ export default function OperationsChapter() {
 
           <div className="grid gap-8 pt-14 md:pt-20 lg:grid-cols-12" data-reveal>
             <h2 id="ops-title" className="t-display-lg fade-up text-white lg:col-span-7">
-              Someone&rsquo;s on. In every timezone.
+              Your customers reach a person, at any hour.
             </h2>
             <p className="t-lede fade-up max-w-[42ch] text-white/65 lg:col-span-5 lg:self-end" style={{ "--d": "100ms" } as React.CSSProperties}>
-              Real people on voice, live chat and technical support: a dedicated team assigned to your business, around the clock.
+              Voice, live chat and technical support from a team assigned to your business, around the clock.
             </p>
           </div>
 
@@ -40,10 +40,9 @@ export default function OperationsChapter() {
           </div>
 
           <ul className="ops-index relative mt-[clamp(80px,9vw,140px)] border-t border-white/10">
-            {operationsServices.map((s, i) => (
+            {operationsServices.map((s) => (
               <li key={s.name} className="grid gap-4 border-b border-white/10 py-9 md:grid-cols-12 md:gap-6 md:py-11" data-reveal>
-                <span className="fade-up font-mono text-[11.5px] text-white/55 md:col-span-1 md:pt-3">{`0${i + 1}`}</span>
-                <h3 className="t-display-md fade-up text-white md:col-span-4" style={{ "--d": "60ms" } as React.CSSProperties}>
+                <h3 className="t-display-md fade-up text-white md:col-span-5" style={{ "--d": "60ms" } as React.CSSProperties}>
                   {s.name}
                 </h3>
                 <p className="fade-up max-w-[46ch] text-[16px] leading-[1.6] text-white/65 md:col-span-4 md:pt-1.5" style={{ "--d": "120ms" } as React.CSSProperties}>

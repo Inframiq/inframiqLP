@@ -26,7 +26,6 @@ export const requestChecklist = [
   "Coverage & staffing plan",
   "Walkthrough with a senior team member",
   "Fit assessment for voice, chat, or product needs",
-  "No obligation, no sales pressure",
 ] as const;
 
 export type Line = "products" | "websites" | "operations";

@@ -11,13 +11,6 @@ const LEDE =
 function Copy() {
   return (
     <>
-      <Reveal inView={false} delay={60}>
-        <p className="t-eyebrow mb-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-mute lg:hero-gap-1">
-          <span className="text-ink">Inframiq Solutions</span>
-          <span aria-hidden className="h-px w-6 bg-rule-strong" />
-          <span>Products · Websites · Operations</span>
-        </p>
-      </Reveal>
       <HeadlineVariant group="main" as="h1" className="t-hero max-w-[12.5ch] text-ink" />
       <Reveal inView={false} delay={420}>
         <p className="t-lede mt-7 max-w-[50ch] text-graphite lg:hero-gap-2">{LEDE}</p>

@@ -14,7 +14,7 @@ export interface FaqItem {
 export type WebsiteKind = "hotel" | "school" | "restaurant";
 
 export const websitePoints = [
-  "Custom design, not a theme",
+  "Designed from scratch for each business",
   "Booking & enquiry forms built in",
   "Fast, mobile-first, SEO-ready",
 ] as const;
@@ -44,7 +44,7 @@ export const websitesFaq: readonly FaqItem[] = [
   {
     question: "Do you use templates or themes?",
     answer:
-      "No. Each site is designed for the business, not assembled from a theme, with booking and enquiry forms built in where they're needed, and built fast, mobile-first and SEO-ready.",
+      "No. Each site is designed from scratch for the business, with booking and enquiry forms built in where they're needed, and built fast, mobile-first and SEO-ready.",
   },
 ];
 
@@ -67,7 +67,7 @@ export const operationsServices: readonly OpsService[] = [
   {
     key: "chat",
     name: "Live chat support",
-    body: "Human agents on chat and messaging, not a bot script. Fast, accurate responses across your website and support channels.",
+    body: "Trained human agents answer chat and messaging across your website and support channels.",
     points: ["Website & in-app live chat", "Order & account enquiries", "Multi-channel messaging support"],
   },
   {
@@ -79,8 +79,8 @@ export const operationsServices: readonly OpsService[] = [
   {
     key: "team",
     name: "24/7 dedicated teams",
-    body: "A consistent team of agents assigned to your business, not a shared, rotating pool, covering every timezone your customers are in.",
-    points: ["Dedicated, trained agent teams", "Round-the-clock coverage", "Direct oversight, not a call-center queue"],
+    body: "The same team of agents works on your business, covering every timezone your customers are in.",
+    points: ["Dedicated, trained agent teams", "Round-the-clock coverage", "Overseen directly by our team"],
   },
 ];
 
@@ -100,7 +100,7 @@ export const operationsFaq: readonly FaqItem[] = [
   {
     question: "Are Inframiq's support agents real people?",
     answer:
-      "Yes. Every call and chat is handled by a trained human agent, not a bot or an automated script. Agents are dedicated to your account, so customers get a consistent team instead of a different stranger every time.",
+      "Yes. Every call and chat is handled by a trained human agent. Agents are dedicated to your account, so customers get a consistent team instead of a different stranger every time.",
   },
   {
     question: "How quickly will Inframiq respond to a request?",

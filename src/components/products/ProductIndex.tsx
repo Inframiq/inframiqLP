@@ -14,7 +14,6 @@ import StatusDot from "@/components/ui/StatusDot";
 
 export interface IndexRow {
   key: string;
-  no: string;
   name: string;
   what: string;
   status: "live" | "dev";
@@ -84,8 +83,8 @@ export default function ProductIndex({ rows }: { rows: IndexRow[] }) {
   return (
     <div className="relative">
       <div className="hidden border-b border-rule-strong pb-3 lg:grid lg:grid-cols-12 lg:gap-6">
-        {["No.", "Product", "What it does", "Status"].map((h, i) => (
-          <span key={h} className={`t-eyebrow text-mute ${["lg:col-span-1", "lg:col-span-3", "lg:col-span-5", "lg:col-span-2"][i]}`}>
+        {["Product", "What it does", "Status"].map((h, i) => (
+          <span key={h} className={`t-eyebrow text-mute ${["lg:col-span-4", "lg:col-span-5", "lg:col-span-3"][i]}`}>
             {h}
           </span>
         ))}
@@ -101,15 +100,14 @@ export default function ProductIndex({ rows }: { rows: IndexRow[] }) {
               onPointerMove={(e) => onMove(e, i)}
               className="group relative scroll-mt-[calc(var(--nav-h)+24px)] border-b border-rule"
             >
-              <div className="grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-3 py-8 transition-colors duration-300 lg:grid-cols-12 lg:gap-6 lg:py-10 lg:group-hover:bg-paper-2/50">
-                <span className="font-mono text-[11.5px] text-mute lg:col-span-1">{r.no}</span>
-                <h2 className="t-display-md text-ink lg:col-span-3">
+              <div className="grid grid-cols-1 items-baseline gap-x-5 gap-y-3 py-8 transition-colors duration-300 lg:grid-cols-12 lg:gap-6 lg:py-10 lg:group-hover:bg-paper-2/50">
+                <h2 className="t-display-md text-ink lg:col-span-4">
                   <Link href={r.href} className="after:absolute after:inset-0 after:content-['']">
                     {r.name}
                   </Link>
                 </h2>
-                <p className="col-span-2 max-w-[48ch] text-[16px] leading-[1.55] text-graphite lg:col-span-5 md:text-[17px]">{r.what}</p>
-                <div className="col-span-2 flex items-center justify-between gap-4 lg:col-span-3">
+                <p className="max-w-[48ch] text-[16px] leading-[1.55] text-graphite lg:col-span-5 md:text-[17px]">{r.what}</p>
+                <div className="flex items-center justify-between gap-4 lg:col-span-3">
                   <StatusDot state={r.status} label={r.statusLabel} className="text-ink" />
                   <span className="flex items-center gap-4">
                     <button

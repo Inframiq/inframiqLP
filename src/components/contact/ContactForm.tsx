@@ -100,7 +100,7 @@ export function ContactFormBase({ product, showEmailLink = true }: { product: st
           )}
         </div>
         <p className="mt-4 text-[13px] text-mute">
-          Opens your email app with the request filled in. No credit card required.{" "}
+          Opens your email app with the request filled in.{" "}
           <Link href={routes.privacy} className="u-link text-graphite">
             Privacy policy
           </Link>

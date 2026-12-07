@@ -43,7 +43,7 @@ export const painPoints: Record<"mail-shield" | "simulyn", PainPointCard[]> = {
       // From the description: "understand margin, break-even, and growth scenarios before committing to a price."
       pain: "“We set a price, then spend weeks in spreadsheets figuring out if it actually makes money at scale.”",
       cost: "By the time the numbers are clear, the price is already live - and changing it means renegotiating with customers.",
-      fix: "Simulyn models margin, break-even, and growth scenarios before you commit to a price, not after.",
+      fix: "Simulyn models margin, break-even, and growth scenarios before you commit to a price.",
     },
     {
       id: "sales-finance-mismatch",

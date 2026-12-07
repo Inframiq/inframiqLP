@@ -71,11 +71,10 @@ export default function OperationsPage() {
               Voice, live chat and technical support.
             </h2>
           </div>
-          {operationsServices.map((s, i) => (
+          {operationsServices.map((s) => (
             <article key={s.key} className="grid grid-cols-1 gap-10 border-b border-white/10 py-14 md:py-20 lg:grid-cols-12 lg:gap-6" aria-labelledby={`svc-${s.key}`}>
               <div className="lg:col-span-5 lg:pr-10" data-reveal>
-                <span className="fade-up font-mono text-[11.5px] text-white/55">{`0${i + 1}`}</span>
-                <h3 id={`svc-${s.key}`} className="t-display-md fade-up mt-3 text-white" style={d(60)}>
+                <h3 id={`svc-${s.key}`} className="t-display-md fade-up text-white" style={d(60)}>
                   {s.name}
                 </h3>
                 <p className="fade-up mt-5 max-w-[44ch] text-[17px] leading-[1.6] text-white/65" style={d(120)}>

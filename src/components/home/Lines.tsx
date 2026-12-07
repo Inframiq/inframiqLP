@@ -37,7 +37,7 @@ export default function Lines() {
     <section id="lines" data-nav-theme="light" className="relative scroll-mt-[var(--nav-h)] bg-paper" aria-labelledby="lines-title">
       <div className="frame">
         <div className="flex items-end justify-between gap-6 border-t border-rule pb-10 pt-8 md:pb-14">
-          <Eyebrow index="01—03">Three lines of work</Eyebrow>
+          <Eyebrow>Three lines of work</Eyebrow>
           <h2 id="lines-title" className="sr-only">
             What we do
           </h2>
@@ -48,7 +48,6 @@ export default function Lines() {
               <span aria-hidden className={`lines-stream lines-stream-${l.line}`} />
               <div className="lines-text fade-up flex h-full flex-col" style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
                 <div className="flex items-center gap-3 text-mute">
-                  <span className="t-eyebrow text-ink">{`0${i + 1}`}</span>
                   <PillarGlyph line={l.line} className="h-[18px] w-auto text-navy" />
                 </div>
                 <h3 className="t-display-md mt-8 text-ink lg:mt-16">{l.name}</h3>

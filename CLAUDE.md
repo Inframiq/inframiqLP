@@ -50,13 +50,12 @@ Tests run on Node's built-in runner with native TypeScript type-stripping, so th
 
 `src/app/page.tsx` stacks these in order (all in `src/components/home/`):
 1. `Hero` — headline (A/B via `HeadlineVariant group="main"`), the three streams converging into the iq mark: a server-rendered SVG poster (`HeroPoster`) that is complete on its own, plus a canvas (`HeroCanvas`, mounted after idle by `HeroCanvasLoader`, never under reduced motion) that animates the same streams
-2. `Statement` — the thesis; words light up on scroll via CSS scroll-driven animation
-3. `Lines` (id="lines") — the three lines of work as a triptych
-4. `ProductsChapter` (id="products") — KripaX showcase with the working review card (`ReviewDemo markers`); Mail Shield (`PipelineDemo`) and Simulyn (`SimulynSimulator`) as labelled illustrations. The demos live in `src/components/demos/` and are shared with the product pages
-5. `WebsitesChapter` (id="websites") — illustrative wireframes (`WebsitePlate`)
-6. `OperationsChapter` (id="operations") — night section with a live `CoverageBand` (clocks render only after mount: `useNow()` is `null` on the server)
-7. `WhyInframiq` — the four values from `src/lib/values.ts`
-8. `Closing` (id="demo") — closing line + `ContactForm`
+2. `Lines` (id="lines") — the three lines of work as a triptych
+3. `ProductsChapter` (id="products") — KripaX showcase with the working review card (`ReviewDemo markers`); Mail Shield (`PipelineDemo`) and Simulyn (`SimulynSimulator`) as labelled illustrations. The demos live in `src/components/demos/` and are shared with the product pages
+4. `WebsitesChapter` (id="websites") — illustrative wireframes (`WebsitePlate`)
+5. `OperationsChapter` (id="operations") — night section with a live `CoverageBand` (clocks render only after mount: `useNow()` is `null` on the server)
+6. `WhyInframiq` — the four values from `src/lib/values.ts`
+7. `Closing` (id="demo") — closing line + `ContactForm`
 
 The copy for the two service lines (service names, points, coverage facts, FAQs) lives in `src/lib/services.ts`; the homepage chapters and the three service pages all read it. Service copy carries no figures beyond "24/7" and "tier 1 / tier 2" (a test enforces it), and the operations mockups (`OpsMock`) show the structure of the work, never numbers.
 
@@ -91,3 +90,5 @@ Use the tokens (Tailwind classes or `var(--…)`) rather than literal hex in new
 Motion is a CSS reveal system: put `data-reveal` on a container and `.fade-up` / `.fade-in` / `.stroke-draw` / `.rw` (via `RevealText`) on children; `RevealObserver` sets `data-inview` and the animations play. Stagger with the `--d` custom property. Content is visible without JS (the paused state only applies under `html.js`), and `prefers-reduced-motion` is honoured globally.
 
 The iq mark is data (`src/lib/iq/geometry.ts`); render it with `IqMark` (solid / outline / unfinished, optional self-drawing), `PillarGlyph` (one part per line: products = dot, websites = bowl, operations = stem) or `BowlDivider`. Use it deliberately, not as decoration on every section.
+
+Keep the page from reading as templated: no 01/02/03 counters unless the order means something (the Mail Shield pipeline and the KripaX walkthrough are real sequences), no "X, not Y" sentences, and say each thing once rather than restating it section after section.

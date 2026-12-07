@@ -39,7 +39,7 @@ export default function WebsitesPage() {
             Websites
           </p>
           <h1 className="t-display-lg fade-up mt-7 max-w-[17ch] text-ink" style={d(60)}>
-            Websites made for the business, not from a template.
+            Websites built around the business.
           </h1>
           <p className="t-lede fade-up mt-6 max-w-[46ch] text-graphite" style={d(120)}>
             Custom websites for hotels, schools, restaurants and other local businesses, designed and developed by our team.
@@ -69,8 +69,7 @@ export default function WebsitesPage() {
                     <WebsitePlate kind={k.kind} flip={flip} />
                   </div>
                   <div className={`lg:col-span-5 ${flip ? "lg:order-1 lg:pr-10" : "lg:pl-10"}`} data-reveal>
-                    <span className="fade-up font-mono text-[11.5px] text-mute">{`0${i + 1}`}</span>
-                    <h3 id={`spread-${k.kind}`} className="t-display-md fade-up mt-3 text-ink" style={d(60)}>
+                    <h3 id={`spread-${k.kind}`} className="t-display-md fade-up text-ink" style={d(60)}>
                       {k.name}
                     </h3>
                     <p className="fade-up mt-5 max-w-[40ch] text-[17px] leading-[1.6] text-graphite" style={d(120)}>

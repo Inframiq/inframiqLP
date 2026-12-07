@@ -76,7 +76,7 @@ export default function OpsMock({ kind }: { kind: OpsService["key"] }) {
             Found it. It ships today, and you&rsquo;ll get tracking by email.
           </p>
         </div>
-        <Note>Website &amp; in-app chat · Human agent, not a bot</Note>
+        <Note>Website &amp; in-app chat · Human agent</Note>
       </Card>
     );
   }
@@ -115,7 +115,6 @@ export default function OpsMock({ kind }: { kind: OpsService["key"] }) {
         </div>
         <span className="text-[14px] text-white/80">Dedicated to your account</span>
       </div>
-      <p className="mt-4 text-[14px] text-white/65">Not a shared, rotating pool.</p>
       <div className="mt-6">
         <Path steps={["Direct oversight", "Team lead"]} />
       </div>

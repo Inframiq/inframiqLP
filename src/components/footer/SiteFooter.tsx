@@ -38,7 +38,7 @@ export default function SiteFooter() {
       <div className="frame relative">
         <div className="flex flex-col gap-8 border-b border-white/10 py-16 sm:py-20 lg:flex-row lg:items-end lg:justify-between">
           <p className="t-display-md max-w-[22ch] text-white">
-            Inframiq builds products, websites and the support lines behind them.
+            We reply to every request within one business day.
           </p>
           <Button href={routes.contact} variant="primary" className="self-start lg:self-auto">
             Talk to us

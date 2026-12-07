@@ -18,9 +18,8 @@ export const metadata = pageMetadata(
 // per row, then the FAQ. Row ids (#kripax, #mail-shield, #simulyn) keep the
 // anchors the old catalogue used working.
 
-const rows: IndexRow[] = productList.map((p, i) => ({
+const rows: IndexRow[] = productList.map((p) => ({
   key: p.key,
-  no: `0${i + 1}`,
   name: p.name,
   what: p.tagline,
   status: p.status,

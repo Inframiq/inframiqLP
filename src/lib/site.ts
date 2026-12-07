@@ -1,10 +1,10 @@
-// Single source for where things live. Later phases only change targets here:
-// /websites and /operations arrive in phase 3.
+// Single source for where things live: components link through these, so a
+// page that moves changes here only.
 export const routes = {
   home: "/",
   products: "/products",
-  websites: "/services",
-  operations: "/services",
+  websites: "/websites",
+  operations: "/operations",
   about: "/about",
   contact: "/contact",
   /** The KripaX app itself (external). Its page on this site is kripaxPage. */

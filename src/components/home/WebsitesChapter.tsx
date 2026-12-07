@@ -2,12 +2,11 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import TextLink from "@/components/ui/TextLink";
 import WebsitePlate from "@/components/home/WebsitePlate";
 import { routes } from "@/lib/site";
+import { websitePoints } from "@/lib/services";
 
 // Chapter 02 - Websites. A sticky statement on the left; on the right, the
 // kinds of sites we build, drawn as illustrative wireframes (labelled as
-// such - not client work). Points verbatim from the current site.
-
-const POINTS = ["Custom design, not a theme", "Booking & enquiry forms built in", "Fast, mobile-first, SEO-ready"];
+// such - not client work). Points come from src/lib/services.ts.
 
 export default function WebsitesChapter() {
   return (
@@ -32,7 +31,7 @@ export default function WebsitesChapter() {
                 Custom-built for each business, designed and developed by our team.
               </p>
               <ol className="mt-10 border-t border-rule-strong/60">
-                {POINTS.map((p, i) => (
+                {websitePoints.map((p, i) => (
                   <li key={p} className="fade-up flex items-baseline gap-5 border-b border-rule-strong/60 py-5" style={{ "--d": `${140 + i * 70}ms` } as React.CSSProperties}>
                     <span className="font-mono text-[11.5px] text-mute">{`0${i + 1}`}</span>
                     <span className="text-[clamp(19px,1.6vw,24px)] font-medium tracking-[-0.02em] text-ink">{p}</span>

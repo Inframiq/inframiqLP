@@ -2,33 +2,11 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import TextLink from "@/components/ui/TextLink";
 import CoverageBand from "@/components/home/CoverageBand";
 import { routes } from "@/lib/site";
+import { operationsServices } from "@/lib/services";
 
 // Chapter 03 - Operations. The page goes from day to night here: a dusk band
 // fades paper into navy, and the chapter is about who is on when your
-// customers call - at any hour. Service facts verbatim from the current site.
-
-const SERVICES = [
-  {
-    name: "Voice support",
-    body: "Real people answering real calls. Trained agents handle inbound and outbound voice for your business, 24/7, in your brand's voice.",
-    points: ["Inbound customer enquiries", "Outbound follow-up & retention", "Call escalation & handoff"],
-  },
-  {
-    name: "Live chat support",
-    body: "Human agents on chat and messaging, not a bot script. Fast, accurate responses across your website and support channels.",
-    points: ["Website & in-app live chat", "Order & account enquiries", "Multi-channel messaging support"],
-  },
-  {
-    name: "Technical support",
-    body: "Trained agents who can actually troubleshoot, walking customers through issues instead of routing every ticket upward.",
-    points: ["Tier 1 & tier 2 troubleshooting", "Product & account issue resolution", "Structured ticket escalation"],
-  },
-  {
-    name: "24/7 dedicated teams",
-    body: "A consistent team of agents assigned to your business, not a shared, rotating pool, covering every timezone your customers are in.",
-    points: ["Dedicated, trained agent teams", "Round-the-clock coverage", "Direct oversight, not a call-center queue"],
-  },
-];
+// customers call - at any hour. Service facts come from src/lib/services.ts.
 
 export default function OperationsChapter() {
   return (
@@ -62,7 +40,7 @@ export default function OperationsChapter() {
           </div>
 
           <ul className="ops-index relative mt-[clamp(80px,9vw,140px)] border-t border-white/10">
-            {SERVICES.map((s, i) => (
+            {operationsServices.map((s, i) => (
               <li key={s.name} className="grid gap-4 border-b border-white/10 py-9 md:grid-cols-12 md:gap-6 md:py-11" data-reveal>
                 <span className="fade-up font-mono text-[11.5px] text-white/40 md:col-span-1 md:pt-3">{`0${i + 1}`}</span>
                 <h3 className="t-display-md fade-up text-white md:col-span-4" style={{ "--d": "60ms" } as React.CSSProperties}>

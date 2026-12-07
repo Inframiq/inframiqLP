@@ -14,7 +14,7 @@ npm run start    # serve production build
 npm test         # node --test on tests/*.test.mjs (pure modules in src/lib)
 ```
 
-Tests run on Node's built-in runner with native TypeScript type-stripping, so the modules they import (`src/lib/iq/geometry.ts`, `src/lib/hero/streams.ts`, `src/lib/time/zones.ts`, `headlineVariants.ts`, `mailShieldJourneys.ts`, `simulynPricing.ts`, `kripaxReview.ts`, `painPoints.ts`, `mailTemplates.ts`, `productFaq.ts`) must stay pure: no `@/` imports. Relative imports between them use the `.ts` extension (`allowImportingTsExtensions` is on).
+Tests run on Node's built-in runner with native TypeScript type-stripping, so the modules they import (`src/lib/iq/geometry.ts`, `src/lib/hero/streams.ts`, `src/lib/time/zones.ts`, `headlineVariants.ts`, `mailShieldJourneys.ts`, `simulynPricing.ts`, `kripaxReview.ts`, `painPoints.ts`, `mailTemplates.ts`, `productFaq.ts`, `services.ts`) must stay pure: no `@/` imports. Relative imports between them use the `.ts` extension (`allowImportingTsExtensions` is on).
 
 ## Stack
 
@@ -33,11 +33,13 @@ Tests run on Node's built-in runner with native TypeScript type-stripping, so th
 | Route | File | Content component |
 |---|---|---|
 | `/` | `src/app/page.tsx` | Assembles the homepage sections in order |
-| `/products` | `src/app/products/page.tsx` | `ProductIndex` (rows + previews) and `ProductFaq` |
+| `/products` | `src/app/products/page.tsx` | `ProductIndex` (rows + previews) and `FaqList` |
 | `/products/kripax` | `src/app/products/kripax/page.tsx` | `ReviewDemo` hero, `FeatureWalkthrough`; "Try KripaX" → the external app (`routes.kripax`) |
 | `/products/mail-shield` | `src/app/products/mail-shield/page.tsx` | `DevHero`, `PipelineDemo`, `PainPoints`, `NotifyBand` |
 | `/products/simulyn` | `src/app/products/simulyn/page.tsx` | `DevHero` with `SimulynSimulator variant="full"`, `PainPoints`, `NotifyBand` |
-| `/services` | `src/app/services/page.tsx` | `ServicesContent` (legacy) |
+| `/websites` | `src/app/websites/page.tsx` | Header, one spread per kind (`WebsitePlate`), "Not from a template", `FaqList` |
+| `/operations` | `src/app/operations/page.tsx` | Dark throughout: `CoverageBand size="hero"`, four services with `OpsMock`, coverage facts, `FaqList`; carries the `services` headline/CTA experiments |
+| `/services` | `src/app/services/page.tsx` | "Two doors": one link to `/websites`, one to `/operations` |
 | `/about` | `src/app/about/page.tsx` | `AboutContent` (legacy) |
 | `/contact` | `src/app/contact/page.tsx` | `DemoSection` (legacy) |
 
@@ -54,6 +56,8 @@ Tests run on Node's built-in runner with native TypeScript type-stripping, so th
 6. `OperationsChapter` (id="operations") — night section with a live `CoverageBand` (clocks render only after mount: `useNow()` is `null` on the server)
 7. `WhyInframiq` — the four values from `src/lib/values.ts`
 8. `Closing` (id="demo") — closing line + `ContactForm`
+
+The copy for the two service lines (service names, points, coverage facts, FAQs) lives in `src/lib/services.ts`; the homepage chapters and the three service pages all read it. Service copy carries no figures beyond "24/7" and "tier 1 / tier 2" (a test enforces it), and the operations mockups (`OpsMock`) show the structure of the work, never numbers.
 
 `ContactForm` (and the legacy `DemoSection`) hands off to the visitor's mail app with `buildConsultationMailto` (`src/lib/mailTemplates.ts`) — there is no backend for requests. The success state shows `FeedbackSurvey`, which POSTs to `/api/feedback`.
 

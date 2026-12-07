@@ -1,10 +1,11 @@
 import SiteFooter from "@/components/footer/SiteFooter";
 import IqMark from "@/components/brand/IqMark";
-import ProductFaq from "@/components/products/ProductFaq";
 import ProductIndex, { type IndexRow } from "@/components/products/ProductIndex";
 import ProductPreview from "@/components/products/ProductPreview";
+import FaqList from "@/components/ui/FaqList";
 import Section from "@/components/ui/Section";
 import { pageMetadata } from "@/lib/pageMetadata";
+import { productsFaq } from "@/lib/productFaq";
 import { productList } from "@/lib/site";
 
 export const metadata = pageMetadata(
@@ -48,7 +49,7 @@ export default function ProductsPage() {
           <ProductIndex rows={rows} />
         </div>
       </Section>
-      <ProductFaq />
+      <FaqList items={productsFaq} heading="About the products" id="faq-title" />
       <SiteFooter />
     </main>
   );

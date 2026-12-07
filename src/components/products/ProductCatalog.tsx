@@ -1,10 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Mail, Calculator, FileText, type LucideIcon } from "lucide-react";
 import { SimulynWindow, MailShieldWindow } from "@/components/products/ProductWindows";
-import { CareerCopilotWindow } from "@/components/products/CareerCopilotWindow";
 import AuroraGrain from "@/components/AuroraGrain";
 import KineticText from "@/components/animations/KineticText";
 import HeadlineVariant from "@/components/HeadlineVariant";
@@ -13,19 +13,22 @@ import FaqSection, { type FaqItem } from "@/components/FaqSection";
 import type { HeadlineGroupKey } from "@/lib/headlineVariants";
 import { useEntryRevealed } from "@/components/EntryLoaderProvider";
 import { inter } from "@/lib/fonts";
+import { productList, routes } from "@/lib/site";
+
+const KRIPAX = productList[0];
 
 // Every answer here is a restatement of a claim already made elsewhere on
 // this page (description/features/status) - nothing new is asserted.
 const productsFaq: FaqItem[] = [
   {
-    question: "What does Career Copilot do?",
+    question: "What does KripaX do?",
     answer:
-      "Career Copilot is an AI job-application assistant. It scores how well a resume matches a specific job description with a real ATS compatibility score, rewrites bullet points to match the job's keywords (with a humanize slider to keep your own voice), and generates interview questions grounded in both the job description and your resume.",
+      "KripaX tailors your résumé to a specific job posting and shows you every change. It finds the tools, methods and phrases an ATS is likely to screen for and which ones your résumé is missing, suggests rewrites you switch on one at a time, and writes interview questions grounded in the posting and your résumé.",
   },
   {
-    question: "Is Career Copilot available now?",
+    question: "Is KripaX available now?",
     answer:
-      "Yes. Career Copilot is live at resumebuilder.inframiq.com, with a free tier you can start from without a card. It's the first Inframiq product available to the public.",
+      "Yes. KripaX is in public beta at kripax.inframiq.com and is free to start, with no card needed. It's the first Inframiq product available to the public.",
   },
   {
     question: "What does Mail Shield do?",
@@ -35,7 +38,7 @@ const productsFaq: FaqItem[] = [
   {
     question: "Is Mail Shield available now?",
     answer:
-      "Mail Shield is currently in active development and marked Coming Soon. You can request a demo to be notified as soon as it's available, or talk to our team about your email security needs today.",
+      "Mail Shield is in development and not released yet. You can request a demo to be notified as soon as it's available, or talk to our team about your email security needs today.",
   },
   {
     question: "What does Simulyn do?",
@@ -45,7 +48,7 @@ const productsFaq: FaqItem[] = [
   {
     question: "Is Simulyn available now?",
     answer:
-      "Simulyn is currently in active development and marked Coming Soon. The interactive pricing simulator on this page is fully live, though - try dragging the seat count to see how the model responds.",
+      "Simulyn is in development and not released yet. The pricing simulator on this page is an interactive illustration - try dragging the seat count to see how the model responds.",
   },
   {
     question: "Which platforms does Mail Shield integrate with?",
@@ -66,7 +69,7 @@ interface Product {
   headlineGroup?: HeadlineGroupKey;
   description: string;
   features: string[];
-  status: "Available" | "Beta" | "Coming Soon";
+  status: "Available" | "Beta" | "In development";
   hasPage: boolean;
   /** Set for products that live on their own domain: the "Visit Product"
    *  button becomes an external link instead of a route to /products/<slug>. */
@@ -76,24 +79,37 @@ interface Product {
 
 const products: Product[] = [
   {
-    slug: "career-copilot",
-    name: "Career Copilot",
+    slug: KRIPAX.key,
+    name: KRIPAX.name,
     category: "Career Tools",
     categoryIcon: FileText,
-    tagline: "Land your dream job with AI - tailoring, ATS scoring, and interview prep in one place.",
+    tagline: KRIPAX.tagline,
     description:
-      "Career Copilot is an AI job-application assistant. Paste any job description and it scores how well your resume matches with a real ATS compatibility score, rewrites your bullet points to match the job's keywords, with a humanize slider so it still sounds like you, and generates interview questions grounded in both the job description and your own experience.",
+      "KripaX tailors your résumé to one job posting at a time and shows you every change it suggests. Nothing goes in until you switch it on, and it holds back anything you didn't write yourself.",
+    // Capabilities as the live KripaX page states them (same as the homepage).
     features: [
-      "Real ATS compatibility score against any job description",
-      "AI bullet-point tailoring with a humanize slider",
-      "Interview questions grounded in the job description and your resume",
-      "Keyword, format, and readability checks before you apply",
-      "Free tier - start without a card",
+      "Shows which terms an ATS is likely to screen for, and which your résumé is missing",
+      "Every rewrite has its own switch and shows the points it adds",
+      "Holds back numbers, reasons and skills you didn't write until you switch them on",
+      "Interview questions grounded in the posting and your résumé",
+      "Free to start - no card needed",
     ],
-    status: "Available",
+    status: "Beta",
     hasPage: false,
-    externalUrl: "https://resumebuilder.inframiq.com",
-    window: <CareerCopilotWindow chrome="app" />,
+    externalUrl: routes.kripax,
+    window: (
+      <figure>
+        <Image
+          src="/products/kripax/review.webp"
+          alt="KripaX review screen for a Senior Backend Engineer posting: an ATS score of 69, up from 58, a list of job terms, and three suggested rewrites, each with its own switch and the points it adds."
+          width={1088}
+          height={1231}
+          sizes="(min-width: 1024px) 480px, 86vw"
+          className="mx-auto h-auto w-full max-w-[480px] drop-shadow-[0_24px_40px_rgba(14,20,36,0.16)]"
+        />
+        <figcaption className="mt-3 text-center font-mono text-[11px] text-[var(--text-3)]">Example review, from the KripaX landing page</figcaption>
+      </figure>
+    ),
   },
   {
     slug: "mail-shield",
@@ -111,7 +127,7 @@ const products: Product[] = [
       "Immutable audit log for compliance",
       "Native integration with Gmail and Google Workspace, plus Microsoft 365",
     ],
-    status: "Coming Soon",
+    status: "In development",
     hasPage: false,
     window: <MailShieldWindow chrome="app" />,
   },
@@ -131,7 +147,7 @@ const products: Product[] = [
       "Shareable, exportable reports for stakeholders",
       "Works for subscription, seat-based, and usage pricing",
     ],
-    status: "Coming Soon",
+    status: "In development",
     hasPage: false,
     window: <SimulynWindow chrome="app" />,
   },
@@ -262,7 +278,7 @@ function ProductsConstellation() {
 const statusPillStyle: Record<string, { bg: string; fg: string }> = {
   Available: { bg: "var(--bg-raised)", fg: "var(--success)" },
   Beta: { bg: "var(--bg-raised)", fg: "var(--warning)" },
-  "Coming Soon": { bg: "var(--bg-raised)", fg: "var(--text-3)" },
+  "In development": { bg: "var(--bg-raised)", fg: "var(--text-3)" },
 };
 
 function ProductRow({ product, index }: { product: Product; index: number }) {
@@ -314,14 +330,17 @@ function ProductRow({ product, index }: { product: Product; index: number }) {
 
       <div className="flex flex-wrap items-center gap-3">
         {product.externalUrl ? (
+          // A live, self-serve product: trying it is the next step, so it is
+          // the primary action and there is no demo request beside it.
           <a
             href={product.externalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 h-10 px-5 rounded-md border border-[var(--border-strong)] text-[13.5px] font-medium text-[var(--text-2)] hover:border-[var(--accent)]/40 hover:text-[var(--text-1)] active:scale-[0.98] transition-all duration-150 group"
+            className="inline-flex items-center gap-2 h-10 px-5 rounded-md bg-[var(--accent)] text-white text-[13.5px] font-medium hover:bg-[var(--accent-strong)] active:scale-[0.98] transition-all duration-150 group"
           >
-            Visit Product
-            <ArrowRight size={14} className="opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all duration-150" />
+            Try {product.name}
+            <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform duration-150" />
+            <span className="sr-only">(opens in a new tab)</span>
           </a>
         ) : product.hasPage ? (
           <Link
@@ -332,7 +351,7 @@ function ProductRow({ product, index }: { product: Product; index: number }) {
             <ArrowRight size={14} className="opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all duration-150" />
           </Link>
         ) : null}
-        {product.headlineGroup ? (
+        {product.externalUrl ? null : product.headlineGroup ? (
           <CtaLink
             group={product.headlineGroup}
             className="inline-flex items-center gap-2 h-10 px-5 rounded-md bg-[var(--accent)] text-white text-[13.5px] font-medium hover:bg-[var(--accent-strong)] active:scale-[0.98] transition-all duration-150"
@@ -356,7 +375,7 @@ function ProductRow({ product, index }: { product: Product; index: number }) {
   );
 
   return (
-    <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div id={product.slug} className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-6 sm:py-8 scroll-mt-[var(--nav-h)]">
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}

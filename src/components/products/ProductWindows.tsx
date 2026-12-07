@@ -267,7 +267,7 @@ export function MailShieldWindow({
 
   if (chrome === "app") {
     return (
-      <BrowserWindow variant="app" title="Mail Shield · Opened in Gmail" status="Live" statusColor="var(--lw-success)" className={className}>
+      <BrowserWindow variant="app" title="Mail Shield · Opened in Gmail" status="Preview" className={className}>
         {body}
       </BrowserWindow>
     );
@@ -277,7 +277,7 @@ export function MailShieldWindow({
     <BrowserWindow url="app.inframiq.com/mail-shield" className={className}>
       <div className="flex items-center justify-between px-5 py-3 border-b border-[var(--lw-border)]">
         <span className="text-[13px] font-semibold text-[var(--lw-text-1)]">Mail Shield - Opened in Gmail</span>
-        <span className="font-mono text-[10px] text-[var(--lw-success)] uppercase tracking-wide">Live</span>
+        <span className="font-mono text-[10px] text-[var(--lw-text-3)] uppercase tracking-wide">Preview</span>
       </div>
       {body}
     </BrowserWindow>

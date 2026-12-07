@@ -1,5 +1,6 @@
 // Single source for where things live. Later phases only change targets here:
 // /websites and /operations arrive in phase 3, product pages in phase 2.
+// Until then, products in development link to their row on /products.
 export const routes = {
   home: "/",
   products: "/products",
@@ -8,8 +9,8 @@ export const routes = {
   about: "/about",
   contact: "/contact",
   kripax: "https://kripax.inframiq.com",
-  mailShield: "/products",
-  simulyn: "/products",
+  mailShield: "/products#mail-shield",
+  simulyn: "/products#simulyn",
 } as const;
 
 export const contact = {

@@ -58,7 +58,7 @@ Tests run on Node's built-in runner with native TypeScript type-stripping, so th
 
 Products are driven by the `products` array in `src/components/products/ProductCatalog.tsx`. Each entry has a `hasPage: boolean` flag:
 
-- `hasPage: false` → "Visit Product" button renders as a disabled "Coming Soon" label
+- `hasPage: false` → no "Visit Product" button (a product with `externalUrl`, like KripaX, gets a primary "Try <name>" button instead and no demo request)
 - `hasPage: true` → button links to `/products/<slug>`
 
 **To add a new product:**

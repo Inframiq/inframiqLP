@@ -39,37 +39,10 @@ const servicesFaq: FaqItem[] = [
   },
 ];
 
-// ─── Shared light-dashboard building blocks ─────────────────────────────────
+// The service windows below are illustrations of the work, not live data:
+// no metrics, no "Live" status. (The invented KPI rows were removed.)
 
-function KpiRow({ items }: { items: { label: string; value: string }[] }) {
-  return (
-    <div className="grid grid-cols-3 divide-x divide-[var(--lw-border)] border-b border-[var(--lw-border)]">
-      {items.map((kpi) => (
-        <div key={kpi.label} className="px-4 py-3">
-          <p className="text-[18px] font-semibold text-[var(--lw-text-1)] tabular-nums">{kpi.value}</p>
-          <p className="text-[10.5px] text-[var(--lw-text-3)] mt-0.5">{kpi.label}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Sparkline({ points, color = "var(--lw-accent)" }: { points: number[]; color?: string }) {
-  const max = Math.max(...points);
-  const w = 100;
-  const h = 32;
-  const step = w / (points.length - 1);
-  const path = points
-    .map((p, i) => `${i === 0 ? "M" : "L"} ${(i * step).toFixed(1)} ${(h - (p / max) * h).toFixed(1)}`)
-    .join(" ");
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-8" preserveAspectRatio="none">
-      <path d={path} fill="none" stroke={color} strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-// ─── Voice: a live call in progress, framed inside a real ops dashboard ────
+// ─── Voice: a call in progress ──────────────────────────────────────────────
 
 function useElapsed() {
   const [seconds, setSeconds] = useState(74);
@@ -83,8 +56,6 @@ function useElapsed() {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
-const CALL_VOLUME = [12, 18, 15, 22, 30, 26, 34, 29, 38, 33];
-
 function VoiceDashboard() {
   const elapsed = useElapsed();
   return (
@@ -92,14 +63,8 @@ function VoiceDashboard() {
       variant="app"
       title="Voice Desk"
       icon={<Phone size={13} style={{ color: "var(--lw-accent)" }} />}
-      status="Live"
-      statusColor="var(--lw-success)"
+      status="Illustration"
     >
-      <KpiRow items={[{ label: "Active calls", value: "6" }, { label: "Avg handle", value: "3m 40s" }, { label: "Calls today", value: "212" }]} />
-      <div className="p-4">
-        <p className="text-[10px] text-[var(--lw-text-3)] uppercase tracking-wide mb-1.5">Call volume - today</p>
-        <Sparkline points={CALL_VOLUME} />
-      </div>
       <div className="mx-4 mb-4 rounded-lg p-3 flex items-center gap-3" style={{ backgroundColor: "var(--lw-surface-2)" }}>
         <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "var(--lw-accent-dim)" }}>
           <PhoneCall size={14} style={{ color: "var(--lw-accent)" }} />
@@ -115,8 +80,6 @@ function VoiceDashboard() {
 
 // ─── Chat: live conversation dashboard ──────────────────────────────────────
 
-const CHAT_VOLUME = [8, 14, 11, 17, 15, 20, 18, 24, 21, 27];
-
 function ChatDashboard() {
   const messages = [
     { from: "customer", text: "Hi, my order hasn't shipped yet - order #48213" },
@@ -127,14 +90,8 @@ function ChatDashboard() {
       variant="app"
       title="Chat Desk"
       icon={<MessageCircle size={13} style={{ color: "var(--lw-accent)" }} />}
-      status="Live"
-      statusColor="var(--lw-success)"
+      status="Illustration"
     >
-      <KpiRow items={[{ label: "Open chats", value: "14" }, { label: "First response", value: "22s" }, { label: "CSAT", value: "97%" }]} />
-      <div className="p-4">
-        <p className="text-[10px] text-[var(--lw-text-3)] uppercase tracking-wide mb-1.5">Conversations - today</p>
-        <Sparkline points={CHAT_VOLUME} color="var(--lw-success)" />
-      </div>
       <div className="px-4 pb-4 space-y-2">
         {messages.map((m, i) => (
           <div key={i} className={`flex ${m.from === "agent" ? "justify-end" : "justify-start"}`}>
@@ -174,10 +131,8 @@ function TicketingDashboard() {
       variant="app"
       title="Technical Desk"
       icon={<Wrench size={13} style={{ color: "var(--lw-accent)" }} />}
-      status="Live"
-      statusColor="var(--lw-success)"
+      status="Illustration"
     >
-      <KpiRow items={[{ label: "Open", value: "31" }, { label: "Resolved today", value: "48" }, { label: "SLA met", value: "99%" }]} />
       <div className="divide-y divide-[var(--lw-border)]">
         {tickets.map((t) => (
           <div key={t.id} className="flex items-center justify-between px-4 py-3">
@@ -237,7 +192,7 @@ function CoverageDashboard() {
   );
 }
 
-// ─── Web: a launched-site preview inside the same dashboard chrome ─────────
+// ─── Web: an example site layout inside the same window chrome ──────────────
 
 const WEB_CLIENT_TYPES = ["Hotels", "Schools", "Restaurants"];
 
@@ -247,10 +202,8 @@ function WebStudioDashboard() {
       variant="app"
       title="Web Studio"
       icon={<Globe size={13} style={{ color: "var(--lw-accent)" }} />}
-      status="Live"
-      statusColor="var(--lw-success)"
+      status="Illustration"
     >
-      <KpiRow items={[{ label: "Sites launched", value: "40+" }, { label: "Avg turnaround", value: "3 wks" }, { label: "Uptime", value: "99.9%" }]} />
       <div className="p-4">
         <p className="text-[10px] text-[var(--lw-text-3)] uppercase tracking-wide mb-2">Built for</p>
         <div className="flex flex-wrap gap-1.5">
@@ -267,12 +220,12 @@ function WebStudioDashboard() {
       </div>
       <div className="mx-4 mb-4 rounded-lg overflow-hidden border" style={{ borderColor: "var(--lw-border)" }}>
         <div className="px-3 py-2 flex items-center justify-between" style={{ backgroundColor: "var(--lw-surface-2)" }}>
-          <span className="font-mono text-[10px] text-[var(--lw-text-3)]">harbor-inn.com</span>
+          <span className="font-mono text-[10px] text-[var(--lw-text-3)]">Example hotel site</span>
           <span
             className="font-mono text-[9px] px-1.5 py-0.5 rounded"
-            style={{ backgroundColor: "var(--lw-success-dim)", color: "var(--lw-success)" }}
+            style={{ backgroundColor: "var(--lw-border)", color: "var(--lw-text-3)" }}
           >
-            live
+            layout
           </span>
         </div>
         <div className="p-3.5">
@@ -496,7 +449,7 @@ export default function ServicesContent() {
         </div>
       </section>
 
-      {/* Services - each with a real light dashboard window */}
+      {/* Services - each with an illustrative window */}
       <section className="py-14 sm:py-20">
         <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <div className="space-y-12 sm:space-y-16 lg:space-y-24">

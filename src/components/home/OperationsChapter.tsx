@@ -42,7 +42,7 @@ export default function OperationsChapter() {
           <ul className="ops-index relative mt-[clamp(80px,9vw,140px)] border-t border-white/10">
             {operationsServices.map((s, i) => (
               <li key={s.name} className="grid gap-4 border-b border-white/10 py-9 md:grid-cols-12 md:gap-6 md:py-11" data-reveal>
-                <span className="fade-up font-mono text-[11.5px] text-white/40 md:col-span-1 md:pt-3">{`0${i + 1}`}</span>
+                <span className="fade-up font-mono text-[11.5px] text-white/55 md:col-span-1 md:pt-3">{`0${i + 1}`}</span>
                 <h3 className="t-display-md fade-up text-white md:col-span-4" style={{ "--d": "60ms" } as React.CSSProperties}>
                   {s.name}
                 </h3>
@@ -51,7 +51,7 @@ export default function OperationsChapter() {
                 </p>
                 <ul className="fade-up space-y-1.5 md:col-span-3 md:pt-2" style={{ "--d": "180ms" } as React.CSSProperties}>
                   {s.points.map((p) => (
-                    <li key={p} className="font-mono text-[11.5px] uppercase leading-[1.5] tracking-[0.06em] text-white/45">
+                    <li key={p} className="font-mono text-[11.5px] uppercase leading-[1.5] tracking-[0.06em] text-white/55">
                       {p}
                     </li>
                   ))}

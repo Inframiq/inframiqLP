@@ -17,7 +17,7 @@ function Card({ title, children }: { title: string; children: ReactNode }) {
     <figure className="overflow-hidden rounded-[14px] bg-white/[0.04] ring-1 ring-white/10">
       <div className="flex h-10 items-center justify-between border-b border-white/10 px-4">
         <span className="text-[13px] font-medium text-white/85">{title}</span>
-        <span className="font-mono text-[10px] tracking-[0.12em] text-white/45">ILLUSTRATIVE</span>
+        <span className="font-mono text-[10px] tracking-[0.12em] text-white/55">ILLUSTRATIVE</span>
       </div>
       <div className="p-5 sm:p-7">{children}</div>
     </figure>
@@ -46,7 +46,7 @@ function Path({ steps, active = 0 }: { steps: string[]; active?: number }) {
 }
 
 const Note = ({ children }: { children: ReactNode }) => (
-  <p className="mt-6 border-t border-white/10 pt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-white/45">{children}</p>
+  <p className="mt-6 border-t border-white/10 pt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-white/55">{children}</p>
 );
 
 export default function OpsMock({ kind }: { kind: OpsService["key"] }) {
@@ -56,7 +56,7 @@ export default function OpsMock({ kind }: { kind: OpsService["key"] }) {
         <Path steps={["Inbound call", "Your dedicated agent", "Escalation & handoff"]} active={1} />
         <div className="mt-6 flex items-center justify-between rounded-[10px] px-3.5 py-3 ring-1 ring-white/10">
           <span className="text-[13.5px] text-white/70">Outbound follow-up</span>
-          <span className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-white/45">
+          <span className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-white/55">
             <span aria-hidden className="h-1.5 w-1.5 rounded-full ring-1 ring-white/45" />
             Queued
           </span>

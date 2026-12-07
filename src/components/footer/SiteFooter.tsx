@@ -48,13 +48,13 @@ export default function SiteFooter() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:grid-cols-4">
           {columns.map((col) => (
             <div key={col.title}>
-              <p className="t-eyebrow mb-4 text-white/45">{col.title}</p>
+              <p className="t-eyebrow mb-4 text-white/55">{col.title}</p>
               <ul className="space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     {"external" in l && l.external ? (
                       <a href={l.href} target="_blank" rel="noopener" className="u-link text-[15px] text-white/80 hover:text-white">
-                        {l.label} <span aria-hidden className="text-white/40">↗</span>
+                        {l.label} <span aria-hidden className="text-white/55">↗</span>
                         <span className="sr-only">(opens in a new tab)</span>
                       </a>
                     ) : (
@@ -68,7 +68,7 @@ export default function SiteFooter() {
             </div>
           ))}
           <div>
-            <p className="t-eyebrow mb-4 text-white/45">Contact</p>
+            <p className="t-eyebrow mb-4 text-white/55">Contact</p>
             <ul className="space-y-2.5">
               <li>
                 <a href={`mailto:${contact.email}`} className="u-link text-[15px] text-white/80 hover:text-white">
@@ -77,7 +77,7 @@ export default function SiteFooter() {
               </li>
               <li>
                 <a href={contact.linkedin} target="_blank" rel="noopener" className="u-link text-[15px] text-white/80 hover:text-white">
-                  LinkedIn <span aria-hidden className="text-white/40">↗</span>
+                  LinkedIn <span aria-hidden className="text-white/55">↗</span>
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
               </li>
@@ -85,7 +85,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/10 py-6 text-[13px] text-white/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-white/10 py-6 text-[13px] text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span>
               © {year} {contact.legalName}

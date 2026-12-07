@@ -81,12 +81,12 @@ Tokens live in `:root` in `src/app/globals.css` and are mapped to Tailwind colou
 ```
 --paper #f6f7f9      page background        --ink #0e1424        primary text
 --paper-2 #edeff3    alternate section      --graphite #4a5163   secondary text
---navy #1c2a47       the logo's navy        --mute #8a91a1       tertiary text
+--navy #1c2a47       the logo's navy        --mute #666b77       tertiary text
 --navy-deep #0b1220  night sections         --cobalt #3461f0     the one accent
 --rule / --rule-strong  hairlines           --ease               cubic-bezier(0.22,1,0.36,1)
 ```
 
-Use the tokens (Tailwind classes or `var(--…)`) rather than literal hex in new components. Type: `.t-hero`, `.t-display-xl/lg/md`, `.t-lede`, `.t-eyebrow`. Layout: `.frame` (the 1440px content frame, exposes `--frame-pad`), `.col-guides`.
+Use the tokens (Tailwind classes or `var(--…)`) rather than literal hex in new components. All text meets WCAG AA: `text-mute` is the lightest text on light sections, and on dark sections nothing below `text-white/55` (body copy `text-white/65` or more). Type: `.t-hero`, `.t-display-xl/lg/md`, `.t-lede`, `.t-eyebrow`. Layout: `.frame` (the 1440px content frame, exposes `--frame-pad`), `.col-guides`.
 
 Motion is a CSS reveal system: put `data-reveal` on a container and `.fade-up` / `.fade-in` / `.stroke-draw` / `.rw` (via `RevealText`) on children; `RevealObserver` sets `data-inview` and the animations play. Stagger with the `--d` custom property. Content is visible without JS (the paused state only applies under `html.js`), and `prefers-reduced-motion` is honoured globally.
 

@@ -15,7 +15,7 @@
   --navy: #1c2a47; /* sampled from the iq mark */
   --navy-deep: #0b1220;
   --graphite: #4a5163;
-  --mute: #8a91a1;
+  --mute: #666b77; /* AA (>=4.5:1) on paper, paper-2 and white */
   --rule: rgba(14, 20, 36, 0.1);
   --rule-strong: rgba(14, 20, 36, 0.18);
   --rule-night: rgba(255, 255, 255, 0.1);

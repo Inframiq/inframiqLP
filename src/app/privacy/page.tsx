@@ -34,10 +34,10 @@ export default function PrivacyPage() {
                 Last updated <time dateTime={PRIVACY_UPDATED}>{updated}</time>
               </p>
               <nav aria-label="On this page" className="mt-10 hidden border-t border-rule pt-5 lg:block">
-                <ul className="space-y-2.5">
+                <ul className="space-y-1">
                   {privacySections.map((s) => (
                     <li key={s.id}>
-                      <a href={`#${s.id}`} className="text-[15px] text-graphite hover:text-ink">
+                      <a href={`#${s.id}`} className="inline-block py-1 text-[15px] text-graphite hover:text-ink">
                         {s.heading}
                       </a>
                     </li>

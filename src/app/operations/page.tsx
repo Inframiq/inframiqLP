@@ -74,7 +74,7 @@ export default function OperationsPage() {
           {operationsServices.map((s, i) => (
             <article key={s.key} className="grid grid-cols-1 gap-10 border-b border-white/10 py-14 md:py-20 lg:grid-cols-12 lg:gap-6" aria-labelledby={`svc-${s.key}`}>
               <div className="lg:col-span-5 lg:pr-10" data-reveal>
-                <span className="fade-up font-mono text-[11.5px] text-white/45">{`0${i + 1}`}</span>
+                <span className="fade-up font-mono text-[11.5px] text-white/55">{`0${i + 1}`}</span>
                 <h3 id={`svc-${s.key}`} className="t-display-md fade-up mt-3 text-white" style={d(60)}>
                   {s.name}
                 </h3>
@@ -108,7 +108,7 @@ export default function OperationsPage() {
             <dl className="border-t border-white/10 lg:col-span-7">
               {coverageFacts.map((f) => (
                 <div key={f.label} className="grid gap-2 border-b border-white/10 py-6 sm:grid-cols-[140px_1fr] sm:items-baseline sm:gap-6">
-                  <dt className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-white/45">{f.label}</dt>
+                  <dt className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-white/55">{f.label}</dt>
                   <dd className="text-[clamp(22px,2.2vw,32px)] font-medium leading-[1.2] tracking-[-0.025em] text-white">{f.value}</dd>
                 </div>
               ))}

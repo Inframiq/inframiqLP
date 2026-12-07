@@ -73,15 +73,15 @@ export default function CoverageBand({ size = "default" }: { size?: Size }) {
       <div aria-hidden className={`grid grid-cols-1 gap-y-6 md:gap-x-10 md:gap-y-0 ${layout.grid}`}>
         {/* Axis */}
         <div className="hidden items-end pb-3 md:flex">
-          <span className="t-eyebrow text-white/40">Your customers, right now</span>
+          <span className="t-eyebrow text-white/55">Your customers, right now</span>
         </div>
         <div className="relative hidden h-8 md:block">
           {Array.from({ length: 9 }, (_, i) => i * 3).map((h) => (
-            <span key={h} className="absolute bottom-3 -translate-x-1/2 font-mono text-[10.5px] text-white/40" style={{ left: `${(h / 24) * 100}%` }}>
+            <span key={h} className="absolute bottom-3 -translate-x-1/2 font-mono text-[10.5px] text-white/55" style={{ left: `${(h / 24) * 100}%` }}>
               {h === 24 ? "" : String(h).padStart(2, "0")}
             </span>
           ))}
-          <span className="absolute bottom-3 right-0 translate-x-[calc(100%+10px)] font-mono text-[10.5px] text-white/40">UTC</span>
+          <span className="absolute bottom-3 right-0 translate-x-[calc(100%+10px)] font-mono text-[10.5px] text-white/55">UTC</span>
           <span className="absolute inset-x-0 bottom-0 h-px bg-white/15" />
         </div>
 
@@ -98,11 +98,11 @@ export default function CoverageBand({ size = "default" }: { size?: Size }) {
           </div>
           <div className="relative mt-2 h-4 md:hidden">
             {[0, 6, 12, 18].map((h) => (
-              <span key={h} className="absolute font-mono text-[10px] text-white/40" style={{ left: `${(h / 24) * 100}%` }}>
+              <span key={h} className="absolute font-mono text-[10px] text-white/55" style={{ left: `${(h / 24) * 100}%` }}>
                 {String(h).padStart(2, "0")}
               </span>
             ))}
-            <span className="absolute right-0 font-mono text-[10px] text-white/40">UTC</span>
+            <span className="absolute right-0 font-mono text-[10px] text-white/55">UTC</span>
           </div>
         </Row>
       </div>
@@ -127,7 +127,7 @@ function Row({ label, value, sub, accent = false, hero = false, children }: { la
         <span className={`block text-[15px] ${accent ? "text-white" : "text-white/70"}`}>{label}</span>
         <span className={`flex items-baseline gap-3 md:mt-1 ${hero ? "md:flex-col md:gap-1" : ""}`}>
           <span className={`font-light tabular-nums tracking-[-0.03em] text-white ${hero ? "text-[clamp(44px,5.4vw,84px)] leading-none" : "text-[32px] md:text-[40px]"}`}>{value}</span>
-          <span className="t-eyebrow text-white/40">{sub}</span>
+          <span className="t-eyebrow text-white/55">{sub}</span>
         </span>
       </div>
       <div className={`md:flex md:items-center md:border-t md:py-5 ${accent ? "md:border-white/25" : "md:border-white/10"}`}>

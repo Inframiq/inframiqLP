@@ -16,7 +16,7 @@ export const productsFaq: readonly FaqItem[] = [
   {
     question: "Is KripaX available now?",
     answer:
-      "Yes. KripaX is in public beta at kripax.inframiq.com and is free to start, with no card needed. It's the first Inframiq product available to the public.",
+      "Yes. KripaX is in public beta at kripax.inframiq.com and is free to start. It's the first Inframiq product available to the public.",
   },
   {
     question: "What does Mail Shield do?",

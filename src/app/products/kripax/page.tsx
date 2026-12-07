@@ -94,7 +94,7 @@ export default function KripaxPage() {
               <Button href={routes.kripax} external>
                 Try KripaX
               </Button>
-              <span className="t-eyebrow text-mute">No card needed · You approve every change</span>
+              <span className="t-eyebrow text-mute">You approve every change</span>
             </div>
           </div>
           <div className="lg:col-span-7">

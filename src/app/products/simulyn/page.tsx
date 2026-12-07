@@ -4,7 +4,6 @@ import SimulynSimulator from "@/components/demos/SimulynSimulator";
 import DevHero from "@/components/products/DevHero";
 import NotifyBand from "@/components/products/NotifyBand";
 import PainPoints from "@/components/products/PainPoints";
-import Eyebrow from "@/components/ui/Eyebrow";
 import Section from "@/components/ui/Section";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { productFeatures } from "@/lib/productFaq";
@@ -116,9 +115,8 @@ export default function SimulynPage() {
 
       <Section tone="white" aria-labelledby="sim-cap">
         <div className="frame py-[clamp(88px,10vw,152px)]">
-          <div className="flex flex-col gap-5 border-b border-rule pb-8 md:flex-row md:items-end md:justify-between">
-            <Eyebrow>What it does</Eyebrow>
-            <h2 id="sim-cap" className="max-w-[34ch] text-[17px] leading-[1.5] text-graphite md:text-right">
+          <div className="border-b border-rule pb-8 md:pb-10">
+            <h2 id="sim-cap" className="t-display-md max-w-[26ch] text-ink">
               {productFeatures.simulyn[0]}, with {productFeatures.simulyn[1].toLowerCase()}.
             </h2>
           </div>

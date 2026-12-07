@@ -1,4 +1,3 @@
-import Eyebrow from "@/components/ui/Eyebrow";
 import TextLink from "@/components/ui/TextLink";
 import WebsitePlate from "@/components/home/WebsitePlate";
 import { routes } from "@/lib/site";
@@ -12,33 +11,24 @@ export default function WebsitesChapter() {
   return (
     <section id="websites" data-nav-theme="light" className="relative scroll-mt-[var(--nav-h)] bg-paper-2" aria-labelledby="websites-title">
       <div className="frame pb-[clamp(96px,12vw,176px)] pt-[clamp(88px,10vw,152px)]">
-        <div className="flex flex-col gap-5 border-b border-rule-strong/60 pb-8 md:flex-row md:items-end md:justify-between" data-reveal>
-          <Eyebrow className="fade-up">
-            Websites
-          </Eyebrow>
-          <p className="fade-up max-w-[34ch] text-[17px] leading-[1.5] text-graphite md:text-right" style={{ "--d": "80ms" } as React.CSSProperties}>
-            For hotels, schools, restaurants and other local businesses.
-          </p>
-        </div>
-
-        <div className="grid gap-16 pt-14 md:pt-20 lg:grid-cols-12 lg:gap-6">
+        <div className="grid gap-16 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-[calc(var(--nav-h)+56px)] lg:pr-8" data-reveal>
-              <h2 id="websites-title" className="t-display-lg fade-up text-ink">
+              <h2 id="websites-title" className="t-display-lg text-ink">
                 Websites built around the business.
               </h2>
-              <p className="fade-up mt-6 max-w-[40ch] text-[17px] leading-[1.6] text-graphite" style={{ "--d": "80ms" } as React.CSSProperties}>
-                Custom-built for each business, designed and developed by our team.
+              <p className="mt-6 max-w-[40ch] text-[17px] leading-[1.6] text-graphite">
+                Custom-built for hotels, schools, restaurants and other local businesses, designed and developed by our team.
               </p>
               <ul className="mt-10 border-t border-rule-strong/60">
-                {websitePoints.map((p, i) => (
-                  <li key={p} className="fade-up flex items-baseline gap-4 border-b border-rule-strong/60 py-5" style={{ "--d": `${140 + i * 70}ms` } as React.CSSProperties}>
+                {websitePoints.map((p) => (
+                  <li key={p} className="flex items-baseline gap-4 border-b border-rule-strong/60 py-5">
                     <span aria-hidden className="h-[5px] w-[5px] shrink-0 translate-y-[-4px] rounded-full bg-navy" />
                     <span className="text-[clamp(19px,1.6vw,24px)] font-medium tracking-[-0.02em] text-ink">{p}</span>
                   </li>
                 ))}
               </ul>
-              <div className="fade-up mt-10" style={{ "--d": "380ms" } as React.CSSProperties}>
+              <div className="mt-10">
                 <TextLink href={routes.websites} className="text-ink">
                   How we build websites
                 </TextLink>
@@ -50,7 +40,7 @@ export default function WebsitesChapter() {
             <WebsitePlate kind="hotel" />
             <WebsitePlate kind="school" flip />
             <WebsitePlate kind="restaurant" />
-            <p className="t-eyebrow border-t border-rule-strong/60 pt-4 text-mute">Illustrative layouts — examples of the kinds of sites we build, not client work.</p>
+            <p className="t-note border-t border-rule-strong/60 pt-4 text-mute">Illustrative layouts: examples of the kinds of sites we build, not client work.</p>
           </div>
         </div>
       </div>

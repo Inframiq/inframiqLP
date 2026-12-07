@@ -21,7 +21,7 @@ Tests run on Node's built-in runner with native TypeScript type-stripping, so th
 - **Next.js 16** (App Router) — this is a newer version; read `node_modules/next/dist/docs/` before writing any Next-specific code
 - **React 19**
 - **Tailwind CSS v4** — imported via `@import "tailwindcss"` in `globals.css`, not via `tailwind.config`; tokens are mapped in its `@theme inline` block; v4 has breaking changes from v3
-- **Geist / Geist Mono** via `next/font/google` (`src/lib/fonts.ts`)
+- **Red Hat Display** (headlines, `h1`–`h3`, `.t-display-*`), **Red Hat Text** (body) and **Geist Mono** (short data labels) via `next/font/google` (`src/lib/fonts.ts`)
 - **Framer Motion 12** — used sparingly (parallax, route fade); most motion is CSS
 - **Lucide React** — icon library
 - **TypeScript strict mode** — `@/*` maps to `src/*`
@@ -40,7 +40,7 @@ Tests run on Node's built-in runner with native TypeScript type-stripping, so th
 | `/websites` | `src/app/websites/page.tsx` | Header, one spread per kind (`WebsitePlate`), "Not from a template", `FaqList` |
 | `/operations` | `src/app/operations/page.tsx` | Dark throughout: `CoverageBand size="hero"`, four services with `OpsMock`, coverage facts, `FaqList`; carries the `services` headline/CTA experiments |
 | `/services` | `src/app/services/page.tsx` | "Two doors": one link to `/websites`, one to `/operations` |
-| `/about` | `src/app/about/page.tsx` | Story (drop cap), vision & mission, timeline, values as quotations, crew ledger from `team.ts`; copy in `src/lib/company.ts`; page-level `Person` JSON-LD |
+| `/about` | `src/app/about/page.tsx` | Story, vision & mission, timeline, values as quotations, crew ledger from `team.ts`; copy in `src/lib/company.ts`; page-level `Person` JSON-LD |
 | `/contact` | `src/app/contact/page.tsx` | `ContactForm` (in `Suspense`, `?product=` prefill), contact details, `TeamClock` (IST, after mount), `requestChecklist` |
 | `/privacy` | `src/app/privacy/page.tsx` | The policy as a document; text in `src/lib/privacy.ts` (tested against what the code does: update it when analytics, forms or the survey change) |
 
@@ -85,10 +85,10 @@ Tokens live in `:root` in `src/app/globals.css` and are mapped to Tailwind colou
 --rule / --rule-strong  hairlines           --ease               cubic-bezier(0.22,1,0.36,1)
 ```
 
-Use the tokens (Tailwind classes or `var(--…)`) rather than literal hex in new components. All text meets WCAG AA: `text-mute` is the lightest text on light sections, and on dark sections nothing below `text-white/55` (body copy `text-white/65` or more). Type: `.t-hero`, `.t-display-xl/lg/md`, `.t-lede`, `.t-eyebrow`. Layout: `.frame` (the 1440px content frame, exposes `--frame-pad`), `.col-guides`.
+Use the tokens (Tailwind classes or `var(--…)`) rather than literal hex in new components. All text meets WCAG AA: `text-mute` is the lightest text on light sections, and on dark sections nothing below `text-white/55` (body copy `text-white/65` or more). Type: `.t-hero`, `.t-display-xl/lg/md`, `.t-lede`, `.t-eyebrow` (uppercase mono: short data labels only, such as field names, statuses and times), `.t-note` (captions and small print, sentence case). Layout: `.frame` (the 1440px content frame, exposes `--frame-pad`), `.col-guides`.
 
-Motion is a CSS reveal system: put `data-reveal` on a container and `.fade-up` / `.fade-in` / `.stroke-draw` / `.rw` (via `RevealText`) on children; `RevealObserver` sets `data-inview` and the animations play. Stagger with the `--d` custom property. Content is visible without JS (the paused state only applies under `html.js`), and `prefers-reduced-motion` is honoured globally.
+Motion is a CSS reveal system: put `data-reveal` on a container and `.fade-up` / `.fade-in` / `.stroke-draw` / `.rw` (via `RevealText`) on children; `RevealObserver` sets `data-inview` and the animations play. It is reserved for a few moments (the hero entrance, the KripaX card, the website wireframes drawing, the closing mark): ordinary text and lists do not animate. Stagger with the `--d` custom property. Content is visible without JS (the paused state only applies under `html.js`), and `prefers-reduced-motion` is honoured globally.
 
 The iq mark is data (`src/lib/iq/geometry.ts`); render it with `IqMark` (solid / outline / unfinished, optional self-drawing), `PillarGlyph` (one part per line: products = dot, websites = bowl, operations = stem) or `BowlDivider`. Use it deliberately, not as decoration on every section.
 
-Keep the page from reading as templated: no 01/02/03 counters unless the order means something (the Mail Shield pipeline and the KripaX walkthrough are real sequences), no "X, not Y" sentences, and say each thing once rather than restating it section after section.
+Keep the page from reading as templated: no 01/02/03 counters unless the order means something (the Mail Shield pipeline and the KripaX walkthrough are real sequences), no "X, not Y" sentences, and say each thing once rather than restating it section after section. Sections open with a real heading, not a label-plus-grey-sentence strip, and no label repeats the heading beside it.

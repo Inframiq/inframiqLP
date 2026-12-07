@@ -38,49 +38,63 @@
   --color-rule-night: var(--rule-night);
   --color-cobalt: var(--cobalt);
   --color-cobalt-soft: var(--cobalt-soft);
-  --font-sans: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-rh-text), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-rh-display), var(--font-rh-text), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --font-brand: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-brand: var(--font-rh-display), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ---- Type scale ------------------------------------------------------- */
 .t-display-xl {
+  font-family: var(--font-display);
   font-size: clamp(44px, 7.4vw, 124px);
   line-height: 0.94;
-  letter-spacing: -0.045em;
-  font-weight: 560;
+  letter-spacing: -0.032em;
+  font-weight: 650;
 }
 .t-display-lg {
+  font-family: var(--font-display);
   font-size: clamp(36px, 5vw, 80px);
   line-height: 0.98;
-  letter-spacing: -0.04em;
-  font-weight: 560;
+  letter-spacing: -0.03em;
+  font-weight: 650;
 }
 /* Product-page headlines: the A/B variants run up to ~85 characters. */
 .t-display-head {
+  font-family: var(--font-display);
   font-size: clamp(32px, 3.7vw, 58px);
   line-height: 1.02;
-  letter-spacing: -0.035em;
-  font-weight: 560;
+  letter-spacing: -0.026em;
+  font-weight: 650;
 }
 .t-display-md {
+  font-family: var(--font-display);
   font-size: clamp(26px, 2.8vw, 44px);
   line-height: 1.05;
-  letter-spacing: -0.03em;
-  font-weight: 540;
+  letter-spacing: -0.022em;
+  font-weight: 600;
 }
 .t-lede {
   font-size: clamp(17px, 1.35vw, 20px);
   line-height: 1.55;
   letter-spacing: -0.01em;
 }
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
+/* Short data labels only (field names, statuses, times). Sentences use .t-note. */
 .t-eyebrow {
   font-family: var(--font-mono);
   font-size: 11.5px;
   line-height: 1.4;
   letter-spacing: 0.09em;
   text-transform: uppercase;
+}
+/* Captions and small print: sentence case, in the body face. */
+.t-note {
+  font-size: 13.5px;
+  line-height: 1.5;
 }
 
 /* ---- Grid -------------------------------------------------------------- */
@@ -506,10 +520,11 @@ html.js .hero-art[data-built~="bowl"] .mark-bowl {
 }
 
 .t-hero {
+  font-family: var(--font-display);
   font-size: clamp(44px, min(5.7vw, 10.4svh), 96px);
   line-height: 0.95;
-  letter-spacing: -0.048em;
-  font-weight: 560;
+  letter-spacing: -0.034em;
+  font-weight: 650;
 }
 
 /* ---- Links & buttons ---------------------------------------------------- */
@@ -545,7 +560,7 @@ html {
 body {
   background-color: var(--paper);
   color: var(--ink);
-  font-family: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-rh-text), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -620,13 +635,3 @@ textarea:focus-visible,
 }
 
 /* ---- /about ---------------------------------------------------------- */
-/* The story opens with a drop cap, set in the display weight in navy. */
-.dropcap::first-letter {
-  float: left;
-  margin: 0.06em 0.12em 0 0;
-  font-size: 3.4em;
-  font-weight: 560;
-  line-height: 0.82;
-  letter-spacing: -0.04em;
-  color: var(--navy);
-}

@@ -30,15 +30,14 @@ export default function ContactPage() {
     <main id="main" className="min-h-screen bg-paper">
       <Section tone="paper" aria-labelledby="contact-title">
         <div className="frame grid gap-16 pb-[clamp(88px,10vw,152px)] pt-[calc(var(--nav-h)+64px)] lg:grid-cols-12 lg:gap-6 lg:pt-[calc(var(--nav-h)+104px)]">
-          <div className="lg:col-span-7" data-reveal>
-            <p className="t-eyebrow fade-up text-mute">Contact</p>
-            <h1 id="contact-title" className="t-display-xl fade-up mt-7 text-ink" style={{ "--d": "60ms" } as React.CSSProperties}>
+          <div className="lg:col-span-7">
+            <h1 id="contact-title" className="t-display-xl text-ink">
               Let&rsquo;s talk.
             </h1>
-            <p className="t-lede fade-up mt-6 max-w-[44ch] text-graphite" style={{ "--d": "120ms" } as React.CSSProperties}>
+            <p className="t-lede mt-6 max-w-[44ch] text-graphite">
               Products, websites or a support line: tell us what you need and we&rsquo;ll reach out within one business day.
             </p>
-            <div className="fade-up mt-12 max-w-[640px] md:mt-16" style={{ "--d": "180ms" } as React.CSSProperties}>
+            <div className="mt-12 max-w-[640px] md:mt-16">
               <Suspense fallback={<ContactFormBase product={null} showEmailLink={false} />}>
                 <ContactForm showEmailLink={false} />
               </Suspense>

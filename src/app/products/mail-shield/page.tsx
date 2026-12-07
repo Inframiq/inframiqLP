@@ -3,7 +3,6 @@ import PipelineDemo from "@/components/demos/PipelineDemo";
 import DevHero from "@/components/products/DevHero";
 import NotifyBand from "@/components/products/NotifyBand";
 import PainPoints from "@/components/products/PainPoints";
-import Eyebrow from "@/components/ui/Eyebrow";
 import Section from "@/components/ui/Section";
 import { STAGE_LABELS } from "@/lib/mailShieldJourneys";
 import { pageMetadata } from "@/lib/pageMetadata";
@@ -36,7 +35,7 @@ function Pipeline() {
           </li>
         );
       })}
-      <li className="t-eyebrow mt-4 list-none border-t border-rule pt-4 text-mute">Checked the moment an email is opened</li>
+      <li className="t-note mt-4 list-none border-t border-rule pt-4 text-mute">Checked the moment an email is opened.</li>
     </ol>
   );
 }
@@ -55,12 +54,11 @@ export default function MailShieldPage() {
         <div className="frame py-[clamp(88px,10vw,152px)]">
           <div className="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
             <div>
-              <Eyebrow>Five sample emails</Eyebrow>
-              <h2 id="ms-journeys" className="t-display-lg mt-6 max-w-[18ch] text-ink">
+              <h2 id="ms-journeys" className="t-display-lg max-w-[18ch] text-ink">
                 Pick one and watch where it stops.
               </h2>
             </div>
-            <p className="t-eyebrow text-mute md:text-right">Illustrative demonstration · sample emails, not real traffic</p>
+            <p className="t-note text-mute md:text-right">Five sample emails. Illustrative, not real traffic.</p>
           </div>
           <PipelineDemo />
         </div>
@@ -69,8 +67,7 @@ export default function MailShieldPage() {
       <Section tone="paper" aria-labelledby="ms-features">
         <div className="frame grid gap-10 py-[clamp(88px,10vw,152px)] lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-5">
-            <Eyebrow>What it does</Eyebrow>
-            <h2 id="ms-features" className="t-display-lg mt-6 max-w-[14ch] text-ink">
+            <h2 id="ms-features" className="t-display-lg max-w-[14ch] text-ink">
               Checked on open, not after the click.
             </h2>
           </div>

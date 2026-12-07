@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import SiteFooter from "@/components/footer/SiteFooter";
 import IqMark from "@/components/brand/IqMark";
 import PillarGlyph from "@/components/brand/PillarGlyph";
@@ -21,7 +20,6 @@ export const metadata = pageMetadata(
 // that matter to it. Then a drawn contrast between a theme and a custom
 // layout, the FAQ and a way to start.
 
-const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 export default function WebsitesPage() {
   return (
@@ -34,17 +32,14 @@ export default function WebsitesPage() {
           className="pointer-events-none absolute -right-[10vw] top-[calc(var(--nav-h)+8px)] h-[min(52vw,480px)] w-auto text-navy/20"
         />
         <div className="frame relative pb-20 pt-[calc(var(--nav-h)+64px)] md:pb-28 lg:pt-[calc(var(--nav-h)+96px)]" data-reveal>
-          <p className="t-eyebrow fade-up flex items-center gap-3 text-mute">
-            <PillarGlyph line="websites" mode="outline" className="h-5 w-auto text-navy" />
-            Websites
-          </p>
-          <h1 className="t-display-lg fade-up mt-7 max-w-[17ch] text-ink" style={d(60)}>
+          <PillarGlyph line="websites" mode="outline" className="h-6 w-auto text-navy" />
+          <h1 className="t-display-lg mt-7 max-w-[17ch] text-ink">
             Websites built around the business.
           </h1>
-          <p className="t-lede fade-up mt-6 max-w-[46ch] text-graphite" style={d(120)}>
+          <p className="t-lede mt-6 max-w-[46ch] text-graphite">
             Custom websites for hotels, schools, restaurants and other local businesses, designed and developed by our team.
           </p>
-          <div className="fade-up mt-9 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8" style={d(180)}>
+          <div className="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
             <Button href="/#demo" className="w-full sm:w-auto">
               Talk to us about a site
             </Button>
@@ -69,13 +64,13 @@ export default function WebsitesPage() {
                     <WebsitePlate kind={k.kind} flip={flip} />
                   </div>
                   <div className={`lg:col-span-5 ${flip ? "lg:order-1 lg:pr-10" : "lg:pl-10"}`} data-reveal>
-                    <h3 id={`spread-${k.kind}`} className="t-display-md fade-up text-ink" style={d(60)}>
+                    <h3 id={`spread-${k.kind}`} className="t-display-md text-ink">
                       {k.name}
                     </h3>
-                    <p className="fade-up mt-5 max-w-[40ch] text-[17px] leading-[1.6] text-graphite" style={d(120)}>
+                    <p className="mt-5 max-w-[40ch] text-[17px] leading-[1.6] text-graphite">
                       {k.line}
                     </p>
-                    <ul className="fade-up mt-8 border-t border-rule" style={d(180)}>
+                    <ul className="mt-8 border-t border-rule">
                       {websitePoints.map((p, j) => (
                         <li
                           key={p}
@@ -91,8 +86,8 @@ export default function WebsitesPage() {
               );
             })}
           </div>
-          <p className="t-eyebrow mt-[clamp(72px,8vw,120px)] border-t border-rule pt-4 text-mute">
-            Illustrative layouts — examples of the kinds of sites we build, not client work.
+          <p className="t-note mt-[clamp(72px,8vw,120px)] border-t border-rule pt-4 text-mute">
+            Illustrative layouts: examples of the kinds of sites we build, not client work.
           </p>
         </div>
       </Section>
@@ -100,19 +95,19 @@ export default function WebsitesPage() {
       <Section tone="paper-2" aria-labelledby="template-title">
         <div className="frame py-[clamp(88px,10vw,152px)]">
           <div className="grid gap-6 lg:grid-cols-12" data-reveal>
-            <h2 id="template-title" className="t-display-lg fade-up text-ink lg:col-span-6">
+            <h2 id="template-title" className="t-display-lg text-ink lg:col-span-6">
               Not from a template.
             </h2>
-            <p className="t-lede fade-up max-w-[40ch] text-graphite lg:col-span-5 lg:col-start-8 lg:self-end" style={d(80)}>
+            <p className="t-lede max-w-[40ch] text-graphite lg:col-span-5 lg:col-start-8 lg:self-end">
               Custom-built for each business, designed and developed by our team.
             </p>
           </div>
           <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-2 md:gap-6" data-reveal>
-            <figure className="fade-up">
+            <figure>
               <ThemeGrid />
               <figcaption className="t-eyebrow mt-4 text-mute">A theme</figcaption>
             </figure>
-            <figure className="fade-up" style={d(120)}>
+            <figure>
               <CustomLayout />
               <figcaption className="t-eyebrow mt-4 text-ink">Made for the business</figcaption>
             </figure>
@@ -120,14 +115,14 @@ export default function WebsitesPage() {
         </div>
       </Section>
 
-      <FaqList items={websitesFaq} heading="About websites" id="websites-faq" tone="white" />
+      <FaqList items={websitesFaq} heading="Questions about websites" id="websites-faq" tone="white" />
 
       <Section tone="paper" aria-labelledby="websites-close">
         <div className="frame flex flex-col gap-8 py-[clamp(88px,10vw,152px)] md:flex-row md:items-end md:justify-between" data-reveal>
-          <h2 id="websites-close" className="t-display-lg fade-up max-w-[16ch] text-ink">
+          <h2 id="websites-close" className="t-display-lg max-w-[16ch] text-ink">
             Have a business that needs a site?
           </h2>
-          <div className="fade-up" style={d(100)}>
+          <div>
             <Button href="/#demo" className="w-full sm:w-auto">
               Talk to us
             </Button>

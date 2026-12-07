@@ -48,7 +48,7 @@ export default function ProductsPage() {
           <ProductIndex rows={rows} />
         </div>
       </Section>
-      <FaqList items={productsFaq} heading="About the products" id="faq-title" />
+      <FaqList items={productsFaq} heading="Questions about the products" id="faq-title" />
       <SiteFooter />
     </main>
   );

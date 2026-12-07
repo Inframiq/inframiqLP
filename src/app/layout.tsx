@@ -4,7 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import SiteNav from "@/components/nav/SiteNav";
 import PostHogProvider from "@/components/PostHogProvider";
 import RevealObserver from "@/components/RevealObserver";
-import { geist, geistMono } from "@/lib/fonts";
+import { display, geistMono, text } from "@/lib/fonts";
 import { team } from "@/lib/team";
 import "./globals.css";
 
@@ -159,7 +159,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     // suppressHydrationWarning: only for the "js" class the inline script
     // adds to <html> before React hydrates.
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${text.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: jsFlagScript }} />
       </head>

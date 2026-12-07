@@ -116,8 +116,8 @@ export default function SimulynSimulator({ variant = "mini" }: { variant?: "mini
           ))}
         </dl>
       </div>
-      <p className="t-eyebrow border-t border-rule px-5 py-3 text-mute">
-        {full ? "Illustrative model · hypothetical cost structure" : "Illustrative model — hypothetical cost structure. Simulyn is in development."}
+      <p className="t-note border-t border-rule px-5 py-3 text-mute">
+        {full ? "Illustrative model with a hypothetical cost structure." : "Illustrative model with a hypothetical cost structure. Simulyn is in development."}
       </p>
     </div>
   );

@@ -60,7 +60,7 @@ export default function FeatureWalkthrough({ items, caption }: { items: WalkItem
                   className="mx-auto h-auto w-full max-w-[640px]"
                 />
               </div>
-              <figcaption className="t-eyebrow mt-3 text-mute">{caption}</figcaption>
+              <figcaption className="t-note mt-3 text-mute">{caption}</figcaption>
             </figure>
           </li>
         ))}
@@ -85,7 +85,7 @@ export default function FeatureWalkthrough({ items, caption }: { items: WalkItem
               />
             ))}
           </div>
-          <figcaption className="t-eyebrow mt-3 text-mute">{caption}</figcaption>
+          <figcaption className="t-note mt-3 text-mute">{caption}</figcaption>
         </figure>
       </div>
     </div>

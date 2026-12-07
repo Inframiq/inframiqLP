@@ -13,12 +13,12 @@ export default function Closing() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-6">
           <div className="relative lg:col-span-6 lg:pr-10" data-reveal>
             <IqMark mode="outline" draw strokeWidth={1.25} className="h-[160px] w-auto text-navy lg:h-[min(420px,46vh)]" />
-            <h2 id="closing-title" className="t-display-xl fade-up mt-10 max-w-[11ch] text-ink lg:mt-14" style={{ "--d": "500ms" } as React.CSSProperties}>
+            <h2 id="closing-title" className="t-display-xl mt-10 max-w-[11ch] text-ink lg:mt-14">
               Tell us what you need.
             </h2>
           </div>
           <div className="lg:col-span-6 lg:self-end lg:pl-6" data-reveal>
-            <ul className="fade-up mb-10 grid gap-y-2.5">
+            <ul className="mb-10 grid gap-y-2.5">
               {requestChecklist.map((c) => (
                 <li key={c} className="flex items-baseline gap-3 text-[14.5px] text-graphite">
                   <span aria-hidden className="h-[5px] w-[5px] shrink-0 translate-y-[-2px] rounded-full bg-cobalt" />
@@ -26,7 +26,7 @@ export default function Closing() {
                 </li>
               ))}
             </ul>
-            <div className="fade-up" style={{ "--d": "120ms" } as React.CSSProperties}>
+            <div>
               <Suspense fallback={<ContactFormBase product={null} />}>
                 <ContactForm />
               </Suspense>

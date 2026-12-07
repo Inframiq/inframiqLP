@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import Section from "@/components/ui/Section";
-import Eyebrow from "@/components/ui/Eyebrow";
 import { painPointEvent, painPoints, type PainPointCard } from "@/lib/painPoints";
 import { trackEvent } from "@/lib/posthog";
 
@@ -76,12 +75,9 @@ export default function PainPoints({ product }: { product: Product }) {
   return (
     <Section tone="white" aria-labelledby={`pain-${product}`}>
       <div className="frame py-[clamp(88px,10vw,152px)]">
-        <div className="flex flex-col gap-5 border-b border-rule pb-8 md:flex-row md:items-end md:justify-between">
-          <Eyebrow>What it solves</Eyebrow>
-          <h2 id={`pain-${product}`} className="max-w-[30ch] text-[17px] leading-[1.5] text-graphite md:text-right">
-            The problems it&rsquo;s built for, in the words people use for them.
-          </h2>
-        </div>
+        <h2 id={`pain-${product}`} className="t-display-md max-w-[24ch] border-b border-rule pb-8 text-ink md:pb-10">
+          The problems it&rsquo;s built for, in the words people use for them.
+        </h2>
         <ol>
           {painPoints[product].map((card, i) => (
             <Quote key={card.id} product={product} card={card} position={i} />

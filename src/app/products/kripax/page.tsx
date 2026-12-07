@@ -2,7 +2,6 @@ import SiteFooter from "@/components/footer/SiteFooter";
 import ReviewDemo from "@/components/demos/ReviewDemo";
 import FeatureWalkthrough, { type WalkItem } from "@/components/products/kripax/FeatureWalkthrough";
 import Button from "@/components/ui/Button";
-import Eyebrow from "@/components/ui/Eyebrow";
 import Section from "@/components/ui/Section";
 import StatusDot from "@/components/ui/StatusDot";
 import TextLink from "@/components/ui/TextLink";
@@ -94,7 +93,7 @@ export default function KripaxPage() {
               <Button href={routes.kripax} external>
                 Try KripaX
               </Button>
-              <span className="t-eyebrow text-mute">You approve every change</span>
+              <span className="t-note text-mute">You approve every change.</span>
             </div>
           </div>
           <div className="lg:col-span-7">
@@ -105,13 +104,12 @@ export default function KripaxPage() {
 
       <Section tone="white" aria-labelledby="kx-how">
         <div className="frame py-[clamp(88px,10vw,152px)]">
-          <div className="mb-12 flex flex-col gap-5 md:mb-16 md:flex-row md:items-end md:justify-between">
-            <Eyebrow>How it works</Eyebrow>
-            <h2 id="kx-how" className="t-display-lg max-w-[18ch] text-ink md:text-right">
+          <div className="mb-12 md:mb-16">
+            <h2 id="kx-how" className="t-display-lg max-w-[18ch] text-ink">
               From job post to tailored PDF in minutes.
             </h2>
           </div>
-          <FeatureWalkthrough items={FEATURES} caption="From the KripaX landing page" />
+          <FeatureWalkthrough items={FEATURES} caption="From the KripaX landing page." />
         </div>
       </Section>
 

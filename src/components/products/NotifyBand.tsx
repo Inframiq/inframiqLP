@@ -22,7 +22,7 @@ export default function NotifyBand({ product }: { product: "Mail Shield" | "Simu
             Get notified
             <ButtonArrow />
           </a>
-          <p className="t-eyebrow text-mute">Opens your email app. Nothing is stored on our side.</p>
+          <p className="t-note text-mute">Opens your email app. Nothing is stored on our side.</p>
         </div>
       </div>
     </Section>

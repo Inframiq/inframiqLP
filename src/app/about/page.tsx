@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import SiteFooter from "@/components/footer/SiteFooter";
 import IqMark from "@/components/brand/IqMark";
 import Button from "@/components/ui/Button";
@@ -40,7 +39,6 @@ const teamJsonLd = {
 // vision and mission, the timeline on a hairline, the values as quotations,
 // and the crew as a masthead ledger (names, roles, IDs; no photos).
 
-const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 export default function AboutPage() {
   return (
@@ -53,12 +51,11 @@ export default function AboutPage() {
           strokeWidth={1}
           className="pointer-events-none absolute -right-[14vw] top-[calc(var(--nav-h)+16px)] h-[min(90vw,760px)] w-auto text-navy/15 lg:-right-[6vw]"
         />
-        <div className="frame relative pb-[clamp(88px,10vw,152px)] pt-[calc(var(--nav-h)+64px)] lg:pt-[calc(var(--nav-h)+104px)]" data-reveal>
-          <p className="t-eyebrow fade-up text-mute">About Inframiq</p>
-          <h1 className="t-display-xl fade-up mt-7 max-w-[14ch] text-ink" style={d(60)}>
+        <div className="frame relative pb-[clamp(88px,10vw,152px)] pt-[calc(var(--nav-h)+64px)] lg:pt-[calc(var(--nav-h)+104px)]">
+          <h1 className="t-display-xl max-w-[14ch] text-ink">
             {aboutHeadline}
           </h1>
-          <p className="dropcap t-lede fade-up mt-12 max-w-[52ch] text-graphite md:mt-16" style={d(140)}>
+          <p className="t-lede mt-12 max-w-[52ch] text-graphite md:mt-16">
             {story}
           </p>
         </div>
@@ -70,9 +67,9 @@ export default function AboutPage() {
             ["Vision", vision],
             ["Mission", mission],
           ].map(([tag, text], i) => (
-            <div key={tag} className={`border-t border-ink pt-6 lg:col-span-5 ${i === 1 ? "lg:col-start-7" : ""}`} data-reveal>
-              <p className="t-eyebrow fade-up text-mute">{tag}</p>
-              <p className="fade-up mt-6 text-[clamp(19px,1.6vw,23px)] leading-[1.5] tracking-[-0.01em] text-ink" style={d(80)}>
+            <div key={tag} className={`border-t border-ink pt-6 lg:col-span-5 ${i === 1 ? "lg:col-start-7" : ""}`}>
+              <p className="t-eyebrow text-mute">{tag}</p>
+              <p className="mt-6 text-[clamp(19px,1.6vw,23px)] leading-[1.5] tracking-[-0.01em] text-ink">
                 {text}
               </p>
             </div>
@@ -90,13 +87,13 @@ export default function AboutPage() {
             {timeline.map((t, i) => {
               const now = i === timeline.length - 1;
               return (
-                <li key={t.label} className="relative pl-9 md:pl-0 md:pr-8 md:pt-10" data-reveal>
+                <li key={t.label} className="relative pl-9 md:pl-0 md:pr-8 md:pt-10">
                   <span
                     aria-hidden
                     className={`absolute left-0 top-1 h-[11px] w-[11px] rounded-full md:top-0 ${now ? "bg-navy" : "border border-navy bg-white"}`}
                   />
-                  <p className="t-eyebrow fade-up text-mute">{t.label}</p>
-                  <p className="fade-up mt-3 max-w-[36ch] text-[17px] leading-[1.6] text-ink" style={d(80)}>
+                  <p className="t-eyebrow text-mute">{t.label}</p>
+                  <p className="mt-3 max-w-[36ch] text-[17px] leading-[1.6] text-ink">
                     {t.event}
                   </p>
                 </li>
@@ -116,13 +113,11 @@ export default function AboutPage() {
               <blockquote
                 key={v.tag}
                 className={`border-b border-rule-strong py-10 md:py-14 ${i % 2 === 0 ? "md:border-r md:pr-12" : "md:pl-12"}`}
-                data-reveal
               >
-                <p className="fade-up font-mono text-[11.5px] uppercase tracking-[0.1em] text-mute">{v.tag}</p>
-                <p className="t-display-md fade-up mt-5 text-ink" style={d(60)}>
+                <p className="t-display-md text-ink">
                   &ldquo;{v.title}.&rdquo;
                 </p>
-                <p className="fade-up mt-5 max-w-[48ch] text-[16px] leading-[1.65] text-graphite" style={d(120)}>
+                <p className="mt-5 max-w-[48ch] text-[16px] leading-[1.65] text-graphite">
                   {v.description}
                 </p>
               </blockquote>
@@ -152,11 +147,11 @@ export default function AboutPage() {
       </Section>
 
       <Section tone="paper" aria-labelledby="about-close">
-        <div className="frame flex flex-col gap-8 border-t border-rule pb-[clamp(88px,10vw,152px)] pt-[clamp(64px,7vw,104px)] md:flex-row md:items-end md:justify-between" data-reveal>
-          <h2 id="about-close" className="t-display-lg fade-up max-w-[16ch] text-ink">
+        <div className="frame flex flex-col gap-8 border-t border-rule pb-[clamp(88px,10vw,152px)] pt-[clamp(64px,7vw,104px)] md:flex-row md:items-end md:justify-between">
+          <h2 id="about-close" className="t-display-lg max-w-[16ch] text-ink">
             Want to work with us?
           </h2>
-          <div className="fade-up" style={d(100)}>
+          <div>
             <Button href={routes.contact} className="w-full sm:w-auto">
               Talk to us
             </Button>

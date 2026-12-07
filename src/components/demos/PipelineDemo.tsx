@@ -219,8 +219,8 @@ export default function PipelineDemo() {
           </div>
         </div>
       </div>
-      <p className="t-eyebrow border-t border-rule px-5 py-3 text-mute">
-        Illustrative — sample emails showing how Mail Shield is designed to
+      <p className="t-note border-t border-rule px-5 py-3 text-mute">
+        Illustrative: sample emails showing how Mail Shield is designed to
         check each message.
       </p>
     </div>

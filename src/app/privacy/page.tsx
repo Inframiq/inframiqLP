@@ -26,8 +26,7 @@ export default function PrivacyPage() {
         <div className="frame grid gap-14 pb-[clamp(88px,10vw,152px)] pt-[calc(var(--nav-h)+64px)] lg:grid-cols-12 lg:gap-6 lg:pt-[calc(var(--nav-h)+104px)]">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-[calc(var(--nav-h)+48px)]">
-              <p className="t-eyebrow text-mute">Legal</p>
-              <h1 id="privacy-title" className="t-display-lg mt-6 text-ink">
+              <h1 id="privacy-title" className="t-display-lg text-ink">
                 Privacy Policy
               </h1>
               <p className="mt-5 font-mono text-[12px] uppercase tracking-[0.08em] text-mute">

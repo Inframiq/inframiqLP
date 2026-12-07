@@ -77,7 +77,7 @@ export default function SiteNav() {
         <div className="frame flex h-[var(--nav-h)] items-center justify-between gap-6">
           <Link href={routes.home} className={`flex items-center gap-2.5 ${text}`} aria-label="Inframiq home">
             <IqMark className="h-[22px] w-auto" />
-            <span className="text-[17px] font-semibold tracking-[-0.02em]">Inframiq</span>
+            <span className="font-display text-[17px] font-semibold tracking-[-0.02em]">Inframiq</span>
           </Link>
 
           <nav aria-label="Main" className="hidden flex-1 items-center gap-1 lg:flex lg:pl-8">

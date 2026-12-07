@@ -1,28 +1,28 @@
-// tag: a short category code, not a step number - these four principles
-// run in parallel, not in sequence.
+// The four operating principles (homepage "How we work", /about). tag is a
+// stable key, not shown.
 export const values = [
   {
     tag: "security",
-    title: "Security-first engineering",
+    title: "Security from the start",
     description:
-      "Every architectural decision begins with the question: how does this behave under adversarial conditions? Security is not a feature layer - it is a design constraint.",
+      "We work out how something could be attacked before we decide how it should work, and build the protection into the first version.",
   },
   {
     tag: "trust",
-    title: "Transparency with clients",
+    title: "Plain answers",
     description:
-      "We tell clients what we know, what we don't know, and where their exposure lies. No marketing language, no obscured risk. Honest assessments, clear recommendations.",
+      "We tell clients what we know, what we don't, and where the risks are, in plain language. KripaX works the same way: it shows you every change it makes to your résumé.",
   },
   {
     tag: "focus",
-    title: "Minimal, focused products",
+    title: "One problem per product",
     description:
-      "We build lean, focused products - one problem, solved well. Every additional feature or dependency is a liability we consciously choose to accept or decline.",
+      "Each product solves one problem. We add a feature or a dependency only when we're sure it's worth the upkeep.",
   },
   {
     tag: "longevity",
-    title: "Long-term thinking",
+    title: "Built to last",
     description:
-      "The organizations that need us most are the ones that cannot afford to switch vendors every three years. We build for longevity, not acquisition.",
+      "The businesses that rely on us can't afford to switch providers every few years, so we build things we can keep maintaining, and keep the same team on your account.",
   },
 ];

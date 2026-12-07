@@ -1,4 +1,3 @@
-import Eyebrow from "@/components/ui/Eyebrow";
 import TextLink from "@/components/ui/TextLink";
 import CoverageBand from "@/components/home/CoverageBand";
 import { routes } from "@/lib/site";
@@ -15,40 +14,31 @@ export default function OperationsChapter() {
       <section id="operations" data-nav-theme="dark" className="relative scroll-mt-[var(--nav-h)] bg-navy-deep text-white" aria-labelledby="ops-title">
         <div aria-hidden className="night-grid pointer-events-none absolute inset-0" />
         <div className="frame relative pb-[clamp(96px,12vw,176px)] pt-[clamp(40px,6vw,96px)]">
-          <div className="flex flex-col gap-5 border-b border-white/10 pb-8 md:flex-row md:items-end md:justify-between" data-reveal>
-            <Eyebrow tone="dark" className="fade-up">
-              Operations
-            </Eyebrow>
-            <p className="fade-up max-w-[30ch] text-[17px] leading-[1.5] text-white/55 md:text-right" style={{ "--d": "80ms" } as React.CSSProperties}>
-              Voice, live chat and technical support.
-            </p>
-          </div>
-
-          <div className="grid gap-8 pt-14 md:pt-20 lg:grid-cols-12" data-reveal>
-            <h2 id="ops-title" className="t-display-lg fade-up text-white lg:col-span-7">
+          <div className="grid gap-8 pt-6 md:pt-10 lg:grid-cols-12">
+            <h2 id="ops-title" className="t-display-lg text-white lg:col-span-7">
               Your customers reach a person, at any hour.
             </h2>
-            <p className="t-lede fade-up max-w-[42ch] text-white/65 lg:col-span-5 lg:self-end" style={{ "--d": "100ms" } as React.CSSProperties}>
+            <p className="t-lede max-w-[42ch] text-white/65 lg:col-span-5 lg:self-end">
               Voice, live chat and technical support from a team assigned to your business, around the clock.
             </p>
           </div>
 
-          <div className="mt-16 md:mt-24" data-reveal>
-            <div className="fade-up">
+          <div className="mt-16 md:mt-24">
+            <div>
               <CoverageBand />
             </div>
           </div>
 
           <ul className="ops-index relative mt-[clamp(80px,9vw,140px)] border-t border-white/10">
             {operationsServices.map((s) => (
-              <li key={s.name} className="grid gap-4 border-b border-white/10 py-9 md:grid-cols-12 md:gap-6 md:py-11" data-reveal>
-                <h3 className="t-display-md fade-up text-white md:col-span-5" style={{ "--d": "60ms" } as React.CSSProperties}>
+              <li key={s.name} className="grid gap-4 border-b border-white/10 py-9 md:grid-cols-12 md:gap-6 md:py-11">
+                <h3 className="t-display-md text-white md:col-span-5">
                   {s.name}
                 </h3>
-                <p className="fade-up max-w-[46ch] text-[16px] leading-[1.6] text-white/65 md:col-span-4 md:pt-1.5" style={{ "--d": "120ms" } as React.CSSProperties}>
+                <p className="max-w-[46ch] text-[16px] leading-[1.6] text-white/65 md:col-span-4 md:pt-1.5">
                   {s.body}
                 </p>
-                <ul className="fade-up space-y-1.5 md:col-span-3 md:pt-2" style={{ "--d": "180ms" } as React.CSSProperties}>
+                <ul className="space-y-1.5 md:col-span-3 md:pt-2">
                   {s.points.map((p) => (
                     <li key={p} className="font-mono text-[11.5px] uppercase leading-[1.5] tracking-[0.06em] text-white/55">
                       {p}

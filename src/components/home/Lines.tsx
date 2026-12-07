@@ -1,6 +1,5 @@
 import PillarGlyph from "@/components/brand/PillarGlyph";
 import TextLink from "@/components/ui/TextLink";
-import Eyebrow from "@/components/ui/Eyebrow";
 import { routes, type Line } from "@/lib/site";
 
 // The three lines of work as a triptych. Each column's left edge carries its
@@ -36,17 +35,14 @@ export default function Lines() {
   return (
     <section id="lines" data-nav-theme="light" className="relative scroll-mt-[var(--nav-h)] bg-paper" aria-labelledby="lines-title">
       <div className="frame">
-        <div className="flex items-end justify-between gap-6 border-t border-rule pb-10 pt-8 md:pb-14">
-          <Eyebrow>Three lines of work</Eyebrow>
-          <h2 id="lines-title" className="sr-only">
-            What we do
-          </h2>
-        </div>
-        <ul className="lines grid border-b border-rule lg:grid-cols-3">
-          {LINES.map((l, i) => (
-            <li key={l.line} className="lines-col group relative pb-12 pt-10 md:pb-14 md:pt-12 lg:min-h-[440px] lg:pl-8 lg:pr-10 lg:pt-2 xl:pl-10" data-reveal>
+        <h2 id="lines-title" className="sr-only">
+          What we do
+        </h2>
+        <ul className="lines grid border-y border-rule lg:grid-cols-3">
+          {LINES.map((l) => (
+            <li key={l.line} className="lines-col group relative pb-12 pt-10 md:pb-14 md:pt-12 lg:min-h-[440px] lg:pl-8 lg:pr-10 lg:pt-10 xl:pl-10">
               <span aria-hidden className={`lines-stream lines-stream-${l.line}`} />
-              <div className="lines-text fade-up flex h-full flex-col" style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
+              <div className="lines-text flex h-full flex-col">
                 <div className="flex items-center gap-3 text-mute">
                   <PillarGlyph line={l.line} className="h-[18px] w-auto text-navy" />
                 </div>

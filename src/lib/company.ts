@@ -1,21 +1,22 @@
-// The company's own words for /about: the story, vision and mission verbatim
-// from the previous about page, and the timeline restated against what the
-// site now says (KripaX live in beta; Mail Shield and Simulyn in
-// development). Pure: no `@/` imports (tested by tests/company.test.mjs).
+// The words for /about: the story, vision and mission from the previous
+// about page, restated in plain language with the same meaning (2026-12-07),
+// and the timeline against what the site now says (KripaX live in beta; Mail
+// Shield and Simulyn in development). Pure: no `@/` imports (tested by
+// tests/company.test.mjs).
 
 export const aboutHeadline = "Built for people who expect things to just work.";
 
 export const story =
-  "Inframiq engineers intelligent software with uncompromising precision - from enterprise-grade security infrastructure to the refined, everyday tools businesses and individuals rely on. Different products. One exacting standard.";
+  "Inframiq builds its own software, designs websites for local businesses, and runs voice and chat support for companies around the clock. KripaX, our résumé tailor, is in public beta; Mail Shield, for email security, and Simulyn, for pricing, are in development. We hold all of it to the same standard.";
 
 export const vision =
-  "To become a globally trusted technology and business operations partner, empowering organizations through innovative digital products, intelligent customer support, and reliable operational excellence that drives long-term business growth.";
+  "To be the partner businesses everywhere trust with their software and their customer support, for the long term.";
 
 export const mission =
-  "Our mission is to build innovative digital products while helping businesses deliver exceptional customer experiences through reliable voice and chat support solutions. We partner with organizations to simplify operations, enhance customer satisfaction, and enable sustainable growth through technology, skilled professionals, and operational excellence.";
+  "To build software people find useful, and to give businesses voice and chat support their customers can rely on, so the business gets simpler to run as it grows.";
 
 export const timeline: readonly { label: "Founded" | "First product" | "Today"; event: string }[] = [
-  { label: "Founded", event: "Inframiq established with a focus on building intelligent, well-engineered products." },
+  { label: "Founded", event: "Inframiq Solutions is founded to build well-made software products." },
   { label: "First product", event: "KripaX, the résumé tailor that shows you every change, opens as a public beta." },
   {
     label: "Today",

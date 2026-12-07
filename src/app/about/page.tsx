@@ -35,7 +35,7 @@ const teamJsonLd = {
   })),
 };
 
-// /about, "the magazine": the story as a drop-cap lede under the whole mark,
+// /about, "the magazine": the story as a lede under the whole mark,
 // vision and mission, the timeline on a hairline, the values as quotations,
 // and the crew as a masthead ledger (names, roles, IDs; no photos).
 

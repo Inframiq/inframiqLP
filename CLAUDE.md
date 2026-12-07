@@ -14,7 +14,7 @@ npm run start    # serve production build
 npm test         # node --test on tests/*.test.mjs (pure modules in src/lib)
 ```
 
-Tests run on Node's built-in runner with native TypeScript type-stripping, so the modules they import (`src/lib/iq/geometry.ts`, `src/lib/hero/streams.ts`, `src/lib/time/zones.ts`, `headlineVariants.ts`, `mailShieldJourneys.ts`, `simulynPricing.ts`, `kripaxReview.ts`, `painPoints.ts`, `mailTemplates.ts`, `productFaq.ts`, `services.ts`) must stay pure: no `@/` imports. Relative imports between them use the `.ts` extension (`allowImportingTsExtensions` is on).
+Tests run on Node's built-in runner with native TypeScript type-stripping, so the modules they import (`src/lib/iq/geometry.ts`, `src/lib/hero/streams.ts`, `src/lib/time/zones.ts`, `headlineVariants.ts`, `mailShieldJourneys.ts`, `simulynPricing.ts`, `kripaxReview.ts`, `painPoints.ts`, `mailTemplates.ts`, `productFaq.ts`, `services.ts`, `company.ts`) must stay pure: no `@/` imports. Relative imports between them use the `.ts` extension (`allowImportingTsExtensions` is on).
 
 ## Stack
 
@@ -40,8 +40,8 @@ Tests run on Node's built-in runner with native TypeScript type-stripping, so th
 | `/websites` | `src/app/websites/page.tsx` | Header, one spread per kind (`WebsitePlate`), "Not from a template", `FaqList` |
 | `/operations` | `src/app/operations/page.tsx` | Dark throughout: `CoverageBand size="hero"`, four services with `OpsMock`, coverage facts, `FaqList`; carries the `services` headline/CTA experiments |
 | `/services` | `src/app/services/page.tsx` | "Two doors": one link to `/websites`, one to `/operations` |
-| `/about` | `src/app/about/page.tsx` | `AboutContent` (legacy) |
-| `/contact` | `src/app/contact/page.tsx` | `DemoSection` (legacy) |
+| `/about` | `src/app/about/page.tsx` | Story (drop cap), vision & mission, timeline, values as quotations, crew ledger from `team.ts`; copy in `src/lib/company.ts`; page-level `Person` JSON-LD |
+| `/contact` | `src/app/contact/page.tsx` | `ContactForm` (in `Suspense`, `?product=` prefill), contact details, `TeamClock` (IST, after mount), `requestChecklist` |
 
 `SiteNav` is rendered once in `src/app/layout.tsx`; each page renders its content plus `<SiteFooter />`. Page-level `metadata` exports live in the route file. Where things link to lives in `src/lib/site.ts` (`routes`, `contact`, `productList`): change targets there, not in components.
 
@@ -59,7 +59,7 @@ Tests run on Node's built-in runner with native TypeScript type-stripping, so th
 
 The copy for the two service lines (service names, points, coverage facts, FAQs) lives in `src/lib/services.ts`; the homepage chapters and the three service pages all read it. Service copy carries no figures beyond "24/7" and "tier 1 / tier 2" (a test enforces it), and the operations mockups (`OpsMock`) show the structure of the work, never numbers.
 
-`ContactForm` (and the legacy `DemoSection`) hands off to the visitor's mail app with `buildConsultationMailto` (`src/lib/mailTemplates.ts`) — there is no backend for requests. The success state shows `FeedbackSurvey`, which POSTs to `/api/feedback`.
+`ContactForm` (homepage `Closing` and `/contact`) hands off to the visitor's mail app with `buildConsultationMailto` (`src/lib/mailTemplates.ts`) — there is no backend for requests. The success state shows `FeedbackSurvey`, which POSTs to `/api/feedback`.
 
 ### Products
 
@@ -90,5 +90,3 @@ Use the tokens (Tailwind classes or `var(--…)`) rather than literal hex in new
 Motion is a CSS reveal system: put `data-reveal` on a container and `.fade-up` / `.fade-in` / `.stroke-draw` / `.rw` (via `RevealText`) on children; `RevealObserver` sets `data-inview` and the animations play. Stagger with the `--d` custom property. Content is visible without JS (the paused state only applies under `html.js`), and `prefers-reduced-motion` is honoured globally.
 
 The iq mark is data (`src/lib/iq/geometry.ts`); render it with `IqMark` (solid / outline / unfinished, optional self-drawing), `PillarGlyph` (one part per line: products = dot, websites = bowl, operations = stem) or `BowlDivider`. Use it deliberately, not as decoration on every section.
-
-Legacy v8 tokens (`--bg`, `--text-1`, `--lw-*`, …) remain only for the legacy pages and are removed when those pages are rebuilt.

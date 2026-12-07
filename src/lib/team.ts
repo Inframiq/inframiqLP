@@ -1,8 +1,6 @@
-// Single source of truth for the team roster - consumed by AboutContent.tsx
-// and TheCrew.tsx for display, by Gauges.tsx's TeamMeter for the headcount
-// instrument, and by layout.tsx for Organization/Person structured data, so
-// every displayed team count derives from team.length rather than a
-// hardcoded number that can drift out of sync with this list.
+// Single source of truth for the team roster - the /about crew ledger and
+// layout.tsx (Organization/Person structured data) both read it, so every
+// displayed name and count derives from this list.
 
 export interface TeamMember {
   name: string;

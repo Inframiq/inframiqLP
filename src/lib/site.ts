@@ -5,6 +5,7 @@ export const routes = {
   products: "/products",
   websites: "/websites",
   operations: "/operations",
+  services: "/services",
   about: "/about",
   contact: "/contact",
   privacy: "/privacy",

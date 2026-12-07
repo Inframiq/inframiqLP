@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { buttonClass, ButtonArrow } from "@/components/ui/Button";
 
 const LEDE =
-  "We build software products, design custom websites for local businesses, and run 24/7 voice and chat support with dedicated teams.";
+  "We build our own software: KripaX is in public beta, and Mail Shield and Simulyn are in development. For businesses, we also design websites and run 24/7 voice and chat support.";
 
 function Copy() {
   return (
@@ -19,7 +19,7 @@ function Copy() {
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center lg:hero-gap-3">
           <CtaLink group="main" className={buttonClass("primary", "w-full sm:w-auto")} icon={<ButtonArrow />} />
           <a href="#lines" className={buttonClass("secondary", "w-full sm:w-auto")}>
-            Explore what we do
+            See what we make
             <span aria-hidden className="btn-arrow inline-block">↓</span>
           </a>
         </div>

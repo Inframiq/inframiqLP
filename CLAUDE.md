@@ -50,7 +50,7 @@ Tests run on Node's built-in runner with native TypeScript type-stripping, so th
 
 `src/app/page.tsx` stacks these in order (all in `src/components/home/`):
 1. `Hero` — headline (A/B via `HeadlineVariant group="main"`) beside the solid iq mark on a soft cobalt wash: a static server-rendered SVG (`HeroPoster`, placed per frame by `heroLayout()` in `src/lib/hero/streams.ts`) at `lg`, a smaller `IqMark` above the copy below `lg`. The streams and their canvas were removed (2026-12-07); the stream helpers in `streams.ts` are unused
-2. `Lines` (id="lines") — the three lines of work as a triptych
+2. `Lines` (id="lines") — the overview: our products (from `productList`) first and largest, then Services (websites, support teams). Positioning (2026-12-07): products first, services second; security is only Mail Shield, never a cybersecurity offer
 3. `ProductsChapter` (id="products") — KripaX showcase with the working review card (`ReviewDemo markers`); Mail Shield (`PipelineDemo`) and Simulyn (`SimulynSimulator`) as labelled illustrations. The demos live in `src/components/demos/` and are shared with the product pages
 4. `WebsitesChapter` (id="websites") — illustrative wireframes (`WebsitePlate`)
 5. `OperationsChapter` (id="operations") — night section with a live `CoverageBand` (clocks render only after mount: `useNow()` is `null` on the server)
@@ -71,7 +71,7 @@ Products in development use `DevHero` (headline + CTA experiments for the produc
 
 ### Navigation
 
-`SiteNav` (`src/components/nav/`) is a fixed 64px bar: transparent at the top, frosted after scrolling, and inverted over any element with `data-nav-theme="dark"`. Give every full-width section a `data-nav-theme` (`Section` does this from its `tone`). `ProductsMenu` is a disclosure (hover intent, click, Esc returns focus); `MobileSheet` is the full-screen menu below `lg`.
+`SiteNav` (`src/components/nav/`) is a fixed 64px bar: transparent at the top, frosted after scrolling, and inverted over any element with `data-nav-theme="dark"`. Give every full-width section a `data-nav-theme` (`Section` does this from its `tone`). Nav order: Products (menu), Services (lit on `/services`, `/websites`, `/operations`), About. `ProductsMenu` is a disclosure (hover intent, click, Esc returns focus); `MobileSheet` is the full-screen menu below `lg`.
 
 ### Design system
 

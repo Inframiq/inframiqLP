@@ -9,10 +9,11 @@ import ProductsMenu from "@/components/nav/ProductsMenu";
 import MobileSheet from "@/components/nav/MobileSheet";
 import { routes } from "@/lib/site";
 
+// Products first (the ProductsMenu), then services as one group, then About.
+// `match` lists the paths that light the link up.
 export const navLinks = [
-  { label: "Websites", href: routes.websites },
-  { label: "Operations", href: routes.operations },
-  { label: "About", href: routes.about },
+  { label: "Services", href: routes.services, match: [routes.services, routes.websites, routes.operations] },
+  { label: "About", href: routes.about, match: [routes.about] },
 ] as const;
 
 /** Sticky top bar: transparent at the top of the page, frosted paper once
@@ -54,7 +55,7 @@ export default function SiteNav() {
     };
   }, [pathname]);
 
-  const isActive = (href: string) => href !== "/" && pathname.startsWith(href);
+  const isActive = (match: readonly string[]) => match.some((m) => pathname.startsWith(m));
   const surface = dark
     ? scrolled
       ? "bg-[rgba(11,18,32,0.82)] border-white/10 backdrop-blur-md"
@@ -86,11 +87,11 @@ export default function SiteNav() {
               <Link
                 key={l.label}
                 href={l.href}
-                aria-current={isActive(l.href) ? "page" : undefined}
-                className={`relative rounded-full px-3.5 py-2 text-[14.5px] transition-colors ${isActive(l.href) ? text : subtle}`}
+                aria-current={isActive(l.match) ? "page" : undefined}
+                className={`relative rounded-full px-3.5 py-2 text-[14.5px] transition-colors ${isActive(l.match) ? text : subtle}`}
               >
                 {l.label}
-                {isActive(l.href) && (
+                {isActive(l.match) && (
                   <span aria-hidden className="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-cobalt" />
                 )}
               </Link>

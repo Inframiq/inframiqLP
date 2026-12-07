@@ -43,7 +43,7 @@ export function ContactFormBase({ product, showEmailLink = true }: { product: st
         <p className="mt-4 max-w-[44ch] text-[17px] leading-[1.6] text-ink">
           Your email app should now be open with the request pre-filled. Just hit send and we&apos;ll reach out within one business day.
         </p>
-        <FeedbackSurvey context={product || "general"} email={form.email} />
+        <FeedbackSurvey context={product || "general"} />
       </div>
     );
   }

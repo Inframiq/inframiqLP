@@ -49,7 +49,7 @@ export const privacySections: readonly PolicySection[] = [
     id: "feedback-survey",
     heading: "The feedback survey",
     body: [
-      "After you use the contact form, you may be shown a short, optional survey. If you submit it, your answers are emailed to support@inframiq.com through Resend, an email delivery service, together with the email address you entered in the contact form (so we can reply) and the product you asked about, if any.",
+      "After you use the contact form, you may be shown a short, optional survey. If you submit it, your answers are emailed to support@inframiq.com through Resend, an email delivery service, together with the product you asked about, if any. They are sent without your name or email address.",
       "You can skip the survey; nothing is sent if you do.",
     ],
   },

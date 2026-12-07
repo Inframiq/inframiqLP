@@ -5,6 +5,8 @@ import { Resend } from "resend";
 // (see src/lib/mailTemplates.ts) rather than sending server-side, but this
 // feedback survey still posts here - no CRM/webhook exists anywhere in this
 // codebase (see the audit), so Resend stays the one server-side send path.
+// Survey responses carry no email or contact details (src/lib/feedback.ts);
+// any extra field in the body is ignored.
 const TO_EMAIL = "support@inframiq.com";
 const FROM_EMAIL = "Inframiq Website <onboarding@resend.dev>";
 
@@ -17,7 +19,6 @@ export async function POST(request: Request) {
 
   const body = await request.json().catch(() => null);
   const context = typeof body?.context === "string" ? body.context.trim() : "";
-  const email = typeof body?.email === "string" ? body.email.trim() : "";
   const attention = typeof body?.attention === "string" ? body.attention.trim() : "";
   const confusion = typeof body?.confusion === "string" ? body.confusion.trim() : "";
   const intent = typeof body?.intent === "string" ? body.intent.trim() : "";
@@ -34,11 +35,9 @@ export async function POST(request: Request) {
   const { error } = await resend.emails.send({
     from: FROM_EMAIL,
     to: TO_EMAIL,
-    ...(email ? { replyTo: email } : {}),
     subject: `Site feedback${context ? ` - ${context}` : ""}`,
     text: [
       context ? `Context: ${context}` : null,
-      email ? `Email: ${email}` : null,
       "",
       `What caught your attention?\n${attention || "(skipped)"}`,
       "",

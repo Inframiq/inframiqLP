@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
+import { surveyPayload } from "@/lib/feedback";
 import { trackEvent } from "@/lib/posthog";
 
 interface FeedbackSurveyProps {
@@ -10,9 +11,6 @@ interface FeedbackSurveyProps {
    *  request, so responses in the inbox and in PostHog stay correlated with
    *  what the visitor was actually looking at. */
   context: string;
-  /** Reuses the email already collected on the request form, so a reply is
-   *  possible without asking for it a second time. */
-  email?: string;
 }
 
 const questions = [
@@ -27,7 +25,7 @@ type Answers = Record<AnswerKey, string>;
 
 const emptyAnswers: Answers = { attention: "", confusion: "", intent: "", missing: "" };
 
-export default function FeedbackSurvey({ context, email }: FeedbackSurveyProps) {
+export default function FeedbackSurvey({ context }: FeedbackSurveyProps) {
   const [answers, setAnswers] = useState<Answers>(emptyAnswers);
   const [status, setStatus] = useState<"pending" | "sending" | "done">("pending");
   const hasFiredShown = useRef(false);
@@ -51,7 +49,7 @@ export default function FeedbackSurvey({ context, email }: FeedbackSurveyProps) 
       await fetch("/api/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ context, email, ...answers }),
+        body: JSON.stringify(surveyPayload(context, answers)),
       });
     } catch {
       // Best-effort - a failed feedback send shouldn't block the visitor or

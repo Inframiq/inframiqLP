@@ -14,7 +14,7 @@ npm run start    # serve production build
 npm test         # node --test on tests/*.test.mjs (pure modules in src/lib)
 ```
 
-Tests run on Node's built-in runner with native TypeScript type-stripping, so the modules they import (`src/lib/iq/geometry.ts`, `src/lib/hero/streams.ts`, `src/lib/time/zones.ts`, `headlineVariants.ts`, `mailShieldJourneys.ts`, `simulynPricing.ts`, `kripaxReview.ts`, `painPoints.ts`, `mailTemplates.ts`, `productFaq.ts`, `services.ts`, `company.ts`, `privacy.ts`) must stay pure: no `@/` imports. Relative imports between them use the `.ts` extension (`allowImportingTsExtensions` is on).
+Tests run on Node's built-in runner with native TypeScript type-stripping, so the modules they import (`src/lib/iq/geometry.ts`, `src/lib/hero/streams.ts`, `src/lib/time/zones.ts`, `headlineVariants.ts`, `mailShieldJourneys.ts`, `simulynPricing.ts`, `kripaxReview.ts`, `painPoints.ts`, `mailTemplates.ts`, `productFaq.ts`, `services.ts`, `company.ts`, `privacy.ts`, `feedback.ts`) must stay pure: no `@/` imports. Relative imports between them use the `.ts` extension (`allowImportingTsExtensions` is on).
 
 ## Stack
 

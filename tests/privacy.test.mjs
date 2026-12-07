@@ -8,10 +8,12 @@ test("names every service the code uses", () => {
   for (const name of ["Vercel", "PostHog", "Resend", "support@inframiq.com"]) assert.ok(text.includes(name), name);
 });
 
-test("survey section says the contact email is included", () => {
+test("survey section says no email address is sent", () => {
   const survey = privacySections.find((s) => s.id === "feedback-survey");
   assert.ok(survey, "feedback-survey section");
-  assert.match(survey.body.join(" "), /email address you entered/);
+  const body = survey.body.join(" ");
+  assert.doesNotMatch(body, /email address you entered/);
+  assert.match(body, /without your name or email address/);
 });
 
 test("no claims the code can't back", () => {

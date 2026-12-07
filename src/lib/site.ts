@@ -1,6 +1,5 @@
 // Single source for where things live. Later phases only change targets here:
-// /websites and /operations arrive in phase 3, product pages in phase 2.
-// Until then, products in development link to their row on /products.
+// /websites and /operations arrive in phase 3.
 export const routes = {
   home: "/",
   products: "/products",
@@ -8,9 +7,11 @@ export const routes = {
   operations: "/services",
   about: "/about",
   contact: "/contact",
+  /** The KripaX app itself (external). Its page on this site is kripaxPage. */
   kripax: "https://kripax.inframiq.com",
-  mailShield: "/products#mail-shield",
-  simulyn: "/products#simulyn",
+  kripaxPage: "/products/kripax",
+  mailShield: "/products/mail-shield",
+  simulyn: "/products/simulyn",
 } as const;
 
 export const contact = {
@@ -29,7 +30,8 @@ export const requestChecklist = [
 
 export type Line = "products" | "websites" | "operations";
 
-/** The three products, as the site states them (spec §3). */
+/** The three products, as the site states them (spec §3). Each `href` is
+ *  the product's page on this site; create the route before adding one. */
 export const productList = [
   {
     // Formerly "Career Copilot"; renamed KripaX and in public beta (user
@@ -39,8 +41,8 @@ export const productList = [
     tagline: "The résumé tailor that shows you every change.",
     status: "live" as const,
     statusLabel: "Beta",
-    href: routes.kripax,
-    external: true,
+    href: routes.kripaxPage,
+    external: false,
   },
   {
     key: "mail-shield",

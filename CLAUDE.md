@@ -14,7 +14,7 @@ npm run start    # serve production build
 npm test         # node --test on tests/*.test.mjs (pure modules in src/lib)
 ```
 
-Tests run on Node's built-in runner with native TypeScript type-stripping, so the modules they import (`src/lib/iq/geometry.ts`, `src/lib/hero/streams.ts`, `src/lib/time/zones.ts`, `headlineVariants.ts`, `mailShieldJourneys.ts`, `simulynPricing.ts`) must stay pure: no `@/` imports. Relative imports between them use the `.ts` extension (`allowImportingTsExtensions` is on).
+Tests run on Node's built-in runner with native TypeScript type-stripping, so the modules they import (`src/lib/iq/geometry.ts`, `src/lib/hero/streams.ts`, `src/lib/time/zones.ts`, `headlineVariants.ts`, `mailShieldJourneys.ts`, `simulynPricing.ts`, `kripaxReview.ts`, `painPoints.ts`, `mailTemplates.ts`, `productFaq.ts`) must stay pure: no `@/` imports. Relative imports between them use the `.ts` extension (`allowImportingTsExtensions` is on).
 
 ## Stack
 
@@ -33,7 +33,10 @@ Tests run on Node's built-in runner with native TypeScript type-stripping, so th
 | Route | File | Content component |
 |---|---|---|
 | `/` | `src/app/page.tsx` | Assembles the homepage sections in order |
-| `/products` | `src/app/products/page.tsx` | `ProductCatalog` (legacy until the products phase) |
+| `/products` | `src/app/products/page.tsx` | `ProductIndex` (rows + previews) and `ProductFaq` |
+| `/products/kripax` | `src/app/products/kripax/page.tsx` | `ReviewDemo` hero, `FeatureWalkthrough`; "Try KripaX" → the external app (`routes.kripax`) |
+| `/products/mail-shield` | `src/app/products/mail-shield/page.tsx` | `DevHero`, `PipelineDemo`, `PainPoints`, `NotifyBand` |
+| `/products/simulyn` | `src/app/products/simulyn/page.tsx` | `DevHero` with `SimulynSimulator variant="full"`, `PainPoints`, `NotifyBand` |
 | `/services` | `src/app/services/page.tsx` | `ServicesContent` (legacy) |
 | `/about` | `src/app/about/page.tsx` | `AboutContent` (legacy) |
 | `/contact` | `src/app/contact/page.tsx` | `DemoSection` (legacy) |
@@ -46,7 +49,7 @@ Tests run on Node's built-in runner with native TypeScript type-stripping, so th
 1. `Hero` — headline (A/B via `HeadlineVariant group="main"`), the three streams converging into the iq mark: a server-rendered SVG poster (`HeroPoster`) that is complete on its own, plus a canvas (`HeroCanvas`, mounted after idle by `HeroCanvasLoader`, never under reduced motion) that animates the same streams
 2. `Statement` — the thesis; words light up on scroll via CSS scroll-driven animation
 3. `Lines` (id="lines") — the three lines of work as a triptych
-4. `ProductsChapter` (id="products") — KripaX showcase; Mail Shield (`PipelineDemo`) and Simulyn (`SimulynMini`) as labelled illustrations
+4. `ProductsChapter` (id="products") — KripaX showcase with the working review card (`ReviewDemo markers`); Mail Shield (`PipelineDemo`) and Simulyn (`SimulynSimulator`) as labelled illustrations. The demos live in `src/components/demos/` and are shared with the product pages
 5. `WebsitesChapter` (id="websites") — illustrative wireframes (`WebsitePlate`)
 6. `OperationsChapter` (id="operations") — night section with a live `CoverageBand` (clocks render only after mount: `useNow()` is `null` on the server)
 7. `WhyInframiq` — the four values from `src/lib/values.ts`
@@ -54,19 +57,13 @@ Tests run on Node's built-in runner with native TypeScript type-stripping, so th
 
 `ContactForm` (and the legacy `DemoSection`) hands off to the visitor's mail app with `buildConsultationMailto` (`src/lib/mailTemplates.ts`) — there is no backend for requests. The success state shows `FeedbackSurvey`, which POSTs to `/api/feedback`.
 
-### Adding a product page
+### Products
 
-Products are driven by the `products` array in `src/components/products/ProductCatalog.tsx`. Each entry has a `hasPage: boolean` flag:
+`productList` in `src/lib/site.ts` is the single list of products: name, tagline, status, and `href` (the product's page on this site, `/products/<key>`). The nav menu, mobile sheet, footer, homepage and `/products` index all read it. KripaX's app lives elsewhere: link to it with `routes.kripax`, its page with `routes.kripaxPage`.
 
-- `hasPage: false` → no "Visit Product" button (a product with `externalUrl`, like KripaX, gets a primary "Try <name>" button instead and no demo request)
-- `hasPage: true` → button links to `/products/<slug>`
+**To add a product:** create its route at `src/app/products/<key>/page.tsx` first (content + `<SiteFooter />`, metadata via `pageMetadata()` from `src/lib/pageMetadata.ts`), then add its `routes` entry and its `productList` entry, then a preview case in `ProductPreview` and its URL in `src/app/sitemap.ts`. Never add a `productList` entry whose page doesn't exist.
 
-**To add a new product:**
-1. Add an entry to the `products` array with `hasPage: false`
-2. Create the route at `src/app/products/<slug>/page.tsx` (content + `<SiteFooter />`)
-3. Flip `hasPage: true` in the array entry, and point the product's `routes` entry in `src/lib/site.ts` at it
-
-Do not create the route file and leave `hasPage: false`, and do not set `hasPage: true` before the route file exists.
+Products in development use `DevHero` (headline + CTA experiments for the product's group), `PainPoints` (keeps the `pain_point_card_*` events via `painPointEvent()`), and `NotifyBand` (mailto via `buildNotifyMailto()`; no backend). Their demos are labelled illustrative.
 
 ### Navigation
 

@@ -1,37 +1,37 @@
-import Image from "next/image";
 import IqMark from "@/components/brand/IqMark";
 import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Parallax from "@/components/ui/Parallax";
 import StatusDot from "@/components/ui/StatusDot";
 import TextLink from "@/components/ui/TextLink";
-import PipelineDemo from "@/components/home/PipelineDemo";
-import SimulynMini from "@/components/home/SimulynMini";
+import PipelineDemo from "@/components/demos/PipelineDemo";
+import ReviewDemo from "@/components/demos/ReviewDemo";
+import SimulynSimulator from "@/components/demos/SimulynSimulator";
 import { productList, routes } from "@/lib/site";
 
-// Chapter 01 - Products. KripaX gets the stage: its real example review card
-// (from the KripaX landing page), with numbered markers tying what it does
-// to where you can see it. Then the two products in development, each with
+// Chapter 01 - Products. KripaX gets the stage: its example review card,
+// recreated from the KripaX landing page and working (the switches move the
+// score), with numbered markers tying what it does to where you can see it. Then the two products in development, each with
 // a working, clearly-labelled illustration.
 
 const KRIPAX = productList[0];
 const MAIL_SHIELD = productList[1];
 const SIMULYN = productList[2];
 
-// Facts from the live KripaX page. `at` places the marker on review.webp
-// (percentages of the image box); capabilities not visible in it get none.
-const CAPABILITIES: { text: string; at?: { x: number; y: number } }[] = [
+// Facts from the live KripaX page. `marker`: the capability has a numbered
+// marker on the review card (ReviewDemo places markers 1-3).
+const CAPABILITIES: { text: string; marker?: boolean }[] = [
   {
     text: "Finds the tools, methods and phrases an ATS is likely to screen for, and shows which ones your résumé is missing.",
-    at: { x: -2.5, y: 46 },
+    marker: true,
   },
   {
     text: "Every rewrite has its own switch and shows the points it adds; your match score rises as you accept changes.",
-    at: { x: 94.5, y: 10.5 },
+    marker: true,
   },
   {
     text: "Holds back numbers you didn’t write, reasons you never gave and skills that aren’t on your résumé until you switch them on.",
-    at: { x: 36, y: 92 },
+    marker: true,
   },
   { text: "Interview questions grounded in the posting and your résumé, gaps included, and a clean PDF saved per job." },
 ];
@@ -67,7 +67,7 @@ export default function ProductsChapter() {
                   className="kx-cap fade-up flex gap-4 border-b border-rule py-4"
                   style={{ "--d": `${180 + i * 60}ms` } as React.CSSProperties}
                 >
-                  <span className={`kx-num mt-[2px] grid h-[20px] w-[20px] shrink-0 place-items-center rounded-full font-mono text-[10.5px] ${c.at ? "bg-cobalt text-white" : "border border-rule-strong text-mute"}`}>
+                  <span className={`kx-num mt-[2px] grid h-[20px] w-[20px] shrink-0 place-items-center rounded-full font-mono text-[10.5px] ${c.marker ? "bg-cobalt text-white" : "border border-rule-strong text-mute"}`}>
                     {i + 1}
                   </span>
                   <span className="text-[15px] leading-[1.55] text-graphite">{c.text}</span>
@@ -78,40 +78,20 @@ export default function ProductsChapter() {
               <Button href={routes.kripax} external>
                 Try KripaX
               </Button>
-              <span className="t-eyebrow text-mute">No card needed</span>
+              <TextLink href={routes.kripaxPage} className="text-ink">
+                About KripaX
+              </TextLink>
             </div>
           </div>
 
           <figure className="relative lg:col-span-7" data-reveal>
             <div className="kx-stage fade-in relative overflow-hidden rounded-[18px] bg-paper-2 px-[6%] py-[7%] bleed-r-lg lg:rounded-r-none">
               <div aria-hidden className="dot-grid-fine absolute inset-0" />
-              <Parallax className="relative mx-auto max-w-[560px]">
-                <div className="relative">
-                  <Image
-                    src="/products/kripax/review.webp"
-                    alt="KripaX review screen for a Senior Backend Engineer posting: an ATS score of 69, up from 58, a list of job terms, and three suggested rewrites, each with its own switch and the points it adds. The third adds a term not on the résumé and asks you to switch it on only if it is true."
-                    width={1088}
-                    height={1231}
-                    sizes="(min-width: 1024px) 560px, 86vw"
-                    className="h-auto w-full drop-shadow-[0_40px_60px_rgba(14,20,36,0.16)]"
-                  />
-                  {CAPABILITIES.map((c, i) =>
-                    c.at ? (
-                      <span
-                        key={i}
-                        aria-hidden
-                        data-cap={i + 1}
-                        className="kx-marker absolute grid h-[26px] w-[26px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-cobalt font-mono text-[11px] text-white ring-[5px] ring-white/80"
-                        style={{ left: `${c.at.x}%`, top: `${c.at.y}%` }}
-                      >
-                        {i + 1}
-                      </span>
-                    ) : null,
-                  )}
-                </div>
+              <Parallax className="relative mx-auto max-w-[600px]">
+                <ReviewDemo markers />
               </Parallax>
             </div>
-            <figcaption className="t-eyebrow mt-4 text-mute">Example review, from the KripaX landing page</figcaption>
+            <figcaption className="t-eyebrow mt-4 text-mute">Example review, recreated from the KripaX landing page</figcaption>
           </figure>
         </div>
 
@@ -136,7 +116,7 @@ export default function ProductsChapter() {
             <article className="lg:col-span-5 lg:border-l lg:border-rule lg:pl-10" data-reveal>
               <DevHeader name={SIMULYN.name} tagline={SIMULYN.tagline} />
               <div className="fade-up mt-8" style={{ "--d": "140ms" } as React.CSSProperties}>
-                <SimulynMini />
+                <SimulynSimulator />
               </div>
               <TextLink href={SIMULYN.href} className="mt-6 text-ink">
                 More on Simulyn

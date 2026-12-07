@@ -1,5 +1,5 @@
 // Pain-point cards per product - each one traces back to a claim already
-// made elsewhere in the codebase (ProductCatalog's description/features,
+// made elsewhere in the codebase (the product features in productFaq.ts,
 // or a concrete example from mailShieldJourneys.ts), reworded into the
 // customer's own voice rather than invented from scratch. See the audit.
 
@@ -61,3 +61,16 @@ export const painPoints: Record<"mail-shield" | "simulyn", PainPointCard[]> = {
     },
   ],
 };
+
+export type PainPointAction = "viewed" | "hovered" | "clicked";
+
+/** The analytics contract for pain-point cards: event name + props, exactly
+ *  as the legacy PainPointSection sent them. */
+export function painPointEvent(
+  action: PainPointAction,
+  product: "mail-shield" | "simulyn",
+  card: string,
+  position: number,
+): [name: `pain_point_card_${PainPointAction}`, props: { product: string; card: string; position: number }] {
+  return [`pain_point_card_${action}`, { product, card, position }];
+}

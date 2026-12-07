@@ -16,6 +16,7 @@ interface SectionProps {
   className?: string;
   children: ReactNode;
   "aria-label"?: string;
+  "aria-labelledby"?: string;
 }
 
 export default function Section({ id, tone = "paper", navTheme, className = "", children, ...rest }: SectionProps) {

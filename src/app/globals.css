@@ -57,6 +57,13 @@
   letter-spacing: -0.04em;
   font-weight: 560;
 }
+/* Product-page headlines: the A/B variants run up to ~85 characters. */
+.t-display-head {
+  font-size: clamp(32px, 3.7vw, 58px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 560;
+}
 .t-display-md {
   font-size: clamp(26px, 2.8vw, 44px);
   line-height: 1.05;
@@ -1303,4 +1310,22 @@ select {
   .ambient-float {
     animation: none;
   }
+}
+
+/* ---- KripaX feature walkthrough -------------------------------------- */
+/* Default (no JS, reduced motion, below lg): each feature shows its own
+   image inline. With JS and motion at lg+, one sticky frame swaps images. */
+.walk-sticky { display: none; }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html.js .walk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; }
+  html.js .walk-sticky { display: block; }
+  html.js .walk-inline { display: none; }
+  html.js .walk-item { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; }
+}
+
+/* ---- Product index --------------------------------------------------- */
+/* Fine pointer + motion + JS: previews follow the cursor, so the inline
+   "Preview" disclosure is not needed. Everyone else keeps it. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.js .pi-toggle { display: none; }
 }

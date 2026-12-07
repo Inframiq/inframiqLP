@@ -25,7 +25,7 @@ export interface MailJourney {
   checkpoints: Omit<Checkpoint, "status">[];
 }
 
-const STAGE_LABELS = ["SPF", "DKIM", "DMARC", "Link & Attachment Analysis", "Domain Reputation"];
+export const STAGE_LABELS = ["SPF", "DKIM", "DMARC", "Link & Attachment Analysis", "Domain Reputation"];
 
 export const mailJourneys: MailJourney[] = [
   {

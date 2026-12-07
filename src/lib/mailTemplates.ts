@@ -30,3 +30,11 @@ export function buildConsultationMailto({ name, company, email, message, product
 
   return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
+
+/** "Get notified" for products in development: the visitor's own mail app
+ *  sends it, same as the consultation form. Nothing is stored server-side. */
+export function buildNotifyMailto(product: "Mail Shield" | "Simulyn"): string {
+  const subject = `Notify me when ${product} launches`;
+  const body = ["Hi Inframiq team,", "", `Please let me know when ${product} is available.`, "", "Name:", "Company:"].join("\n");
+  return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}

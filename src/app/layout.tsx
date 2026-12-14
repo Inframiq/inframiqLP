@@ -33,6 +33,10 @@ export const metadata: Metadata = {
   creator: "Inframiq",
   publisher: "Inframiq",
   category: "technology",
+  // Google Search Console ownership: removing this un-verifies the site.
+  verification: {
+    google: "GvW55L4DpmFFMhVrNpkZPkBIUdGSJUkyQD2zsbqpFiA",
+  },
   alternates: {
     canonical: "/",
   },
